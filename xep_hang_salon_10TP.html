@@ -19,7 +19,7 @@ h1{font-size:22px;margin:0}h2{font-size:16px;margin:28px 0 8px}h3{font-size:14px
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .sc{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;font-weight:700}
 .s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}.s5{background:var(--s5)}
-.nx{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink2)}.nx.ok{color:var(--accent)}
+.cl{color:var(--muted);font-size:12px;margin-top:6px}.kv{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}.kv span{color:var(--ink2)}.wt{margin-top:8px;font-size:11px;color:var(--muted)}.nx{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink2)}.nx.ok{color:var(--accent)}
 .alert{margin-top:12px;border:1px solid var(--neg);color:var(--neg);border-radius:10px;padding:8px 12px;font-weight:600}
 table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
 th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line)}th:first-child{text-align:left}thead th{color:var(--ink2);font-weight:500;font-size:13px}tr:last-child th,tr:last-child td{border-bottom:0}
@@ -56,27 +56,37 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 <div class="sm" style="margin-top:8px">Chưa thoả điều kiện lên bậc, cảnh báo hay xuống bậc.</div></div>
 
 <h2>5 chỉ số tạo nên tổng điểm</h2>
-<div class="cards"><div class="card"><div class="lb">Lượt khách <span class="w">trọng số 15%</span></div>
-<div class="row"><div class="big">84,7%</div><span class="sc s2">2</span></div>
-<div class="sm">2.069 / 2.444 lượt</div>
-<div class="sm">GĐKV 82,7% · chuỗi 79,1%</div>
-<div class="sm">Đóng góp <b>0,30</b> / 0,75 điểm</div><div class="nx">Lên 3 điểm: runrate ≥ 85% · cần thêm 8 lượt khách so với hiện tại</div></div><div class="card"><div class="lb">Doanh thu <span class="w">trọng số 15%</span></div>
-<div class="row"><div class="big">79,7%</div><span class="sc s1">1</span></div>
-<div class="sm">485 tr / 608 tr</div>
-<div class="sm">GĐKV 76,7% · chuỗi 73,5%</div>
-<div class="sm">Đóng góp <b>0,15</b> / 0,75 điểm</div><div class="nx">Lên 2 điểm: runrate ≥ 80% · cần thêm 2 tr so với hiện tại</div></div><div class="card"><div class="lb">Định biên Stylist/Skinner <span class="w">trọng số 20%</span></div>
-<div class="row"><div class="big">86,7%</div><span class="sc s3">3</span></div>
-<div class="sm">13,0 / 15 người</div>
-<div class="sm">GĐKV 92,3% · chuỗi 100,5%</div>
-<div class="sm">Đóng góp <b>0,60</b> / 1,00 điểm</div><div class="nx">Lên 4 điểm: thiếu tối đa 1 người so với mục tiêu 15 · cần thêm 1,0 người</div></div><div class="card"><div class="lb">Feedback CLDV <span class="w">trọng số 25%</span></div>
-<div class="row"><div class="big">0,05%</div><span class="sc s5">5</span></div>
-<div class="sm">tỷ lệ feedback xấu</div>
-<div class="sm">GĐKV 0,23%</div>
-<div class="sm">Đóng góp <b>1,25</b> / 1,25 điểm</div><div class="nx ok">Đang ở mức tối đa</div></div><div class="card"><div class="lb">Điểm vận hành <span class="w">trọng số 25%</span></div>
-<div class="row"><div class="big">—</div><span class="sc s5">5</span></div>
-<div class="sm">điểm quy đổi (mặc định 5)</div>
-<div class="sm">&nbsp;</div>
-<div class="sm">Đóng góp <b>1,25</b> / 1,25 điểm</div><div class="nx ok">Đang ở mức tối đa</div></div></div>
+<div class="cards"><div class="card"><div class="lb"><b>Lượt khách</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">2.069 lượt</div><span class="sc s2" title="Điểm quy đổi 2/5">2</span></div>
+<div class="sm">84,7% mục tiêu</div>
+<div class="kv"><span>Số thực tế</span><b>2.069 lượt</b></div>
+<div class="kv"><span>Mục tiêu</span><b>2.444 lượt</b></div>
+<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Doanh thu</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">485 tr</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
+<div class="sm">79,7% mục tiêu</div>
+<div class="kv"><span>Số thực tế</span><b>485 tr</b></div>
+<div class="kv"><span>Mục tiêu</span><b>608 tr</b></div>
+<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">13,0 người</div><span class="sc s3" title="Điểm quy đổi 3/5">3</span></div>
+<div class="sm">86,7% mục tiêu · giữ nguyên số hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>13,0 người (TB 2 ngày cuối kỳ)</b></div>
+<div class="kv"><span>Mục tiêu</span><b>15 người</b></div>
+<div class="wt">Trọng số 20%</div></div><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">0,05%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
+<div class="sm">tỷ lệ feedback xấu · giữ nguyên tỷ lệ hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>0,05%</b></div>
+<div class="kv"><span>Mục tiêu</span><b>dưới 0,20% (đạt 5 điểm)</b></div>
+<div class="wt">Trọng số 25%</div></div><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">5 điểm</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
+<div class="sm">giữ nguyên điểm hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>5 điểm (mặc định)</b></div>
+<div class="kv"><span>Mục tiêu</span><b>5 điểm</b></div>
+<div class="wt">Trọng số 25%</div></div></div>
 
 <h2>Kết quả cuối kỳ</h2><p class="sub">Kỳ đã kết: lượt khách đạt <b>84,7%</b>, doanh thu đạt <b>79,7%</b> mục tiêu.</p>
 </div>
@@ -111,27 +121,37 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 <div class="sm" style="margin-top:8px">Chưa thoả điều kiện lên bậc, cảnh báo hay xuống bậc.</div></div>
 
 <h2>5 chỉ số tạo nên tổng điểm</h2>
-<div class="cards"><div class="card"><div class="lb">Lượt khách <span class="w">trọng số 15%</span></div>
-<div class="row"><div class="big">76,2%</div><span class="sc s1">1</span></div>
-<div class="sm">1.899 / 2.493 lượt</div>
-<div class="sm">GĐKV 77,0% · chuỗi 80,3%</div>
-<div class="sm">Đóng góp <b>0,15</b> / 0,75 điểm</div><div class="nx">Lên 2 điểm: runrate ≥ 80% · cần thêm 95 lượt khách so với hiện tại</div></div><div class="card"><div class="lb">Doanh thu <span class="w">trọng số 15%</span></div>
-<div class="row"><div class="big">73,1%</div><span class="sc s1">1</span></div>
-<div class="sm">460 tr / 628 tr</div>
-<div class="sm">GĐKV 72,2% · chuỗi 74,5%</div>
-<div class="sm">Đóng góp <b>0,15</b> / 0,75 điểm</div><div class="nx">Lên 2 điểm: runrate ≥ 80% · cần thêm 43 tr so với hiện tại</div></div><div class="card"><div class="lb">Định biên Stylist/Skinner <span class="w">trọng số 20%</span></div>
-<div class="row"><div class="big">100,0%</div><span class="sc s5">5</span></div>
-<div class="sm">16,0 / 16 người</div>
-<div class="sm">GĐKV 93,7% · chuỗi 96,6%</div>
-<div class="sm">Đóng góp <b>1,00</b> / 1,00 điểm</div><div class="nx ok">Đang ở mức tối đa</div></div><div class="card"><div class="lb">Feedback CLDV <span class="w">trọng số 25%</span></div>
-<div class="row"><div class="big">0,16%</div><span class="sc s5">5</span></div>
-<div class="sm">tỷ lệ feedback xấu</div>
-<div class="sm">GĐKV 0,27%</div>
-<div class="sm">Đóng góp <b>1,25</b> / 1,25 điểm</div><div class="nx ok">Đang ở mức tối đa</div></div><div class="card"><div class="lb">Điểm vận hành <span class="w">trọng số 25%</span></div>
-<div class="row"><div class="big">—</div><span class="sc s5">5</span></div>
-<div class="sm">điểm quy đổi (mặc định 5)</div>
-<div class="sm">&nbsp;</div>
-<div class="sm">Đóng góp <b>1,25</b> / 1,25 điểm</div><div class="nx ok">Đang ở mức tối đa</div></div></div>
+<div class="cards"><div class="card"><div class="lb"><b>Lượt khách</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">1.899 lượt</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
+<div class="sm">76,2% mục tiêu</div>
+<div class="kv"><span>Số thực tế</span><b>1.899 lượt</b></div>
+<div class="kv"><span>Mục tiêu</span><b>2.493 lượt</b></div>
+<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Doanh thu</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">460 tr</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
+<div class="sm">73,1% mục tiêu</div>
+<div class="kv"><span>Số thực tế</span><b>460 tr</b></div>
+<div class="kv"><span>Mục tiêu</span><b>628 tr</b></div>
+<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">16,0 người</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
+<div class="sm">100,0% mục tiêu · giữ nguyên số hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>16,0 người (TB 2 ngày cuối kỳ)</b></div>
+<div class="kv"><span>Mục tiêu</span><b>16 người</b></div>
+<div class="wt">Trọng số 20%</div></div><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">0,16%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
+<div class="sm">tỷ lệ feedback xấu · giữ nguyên tỷ lệ hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>0,16%</b></div>
+<div class="kv"><span>Mục tiêu</span><b>dưới 0,20% (đạt 5 điểm)</b></div>
+<div class="wt">Trọng số 25%</div></div><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">5 điểm</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
+<div class="sm">giữ nguyên điểm hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>5 điểm (mặc định)</b></div>
+<div class="kv"><span>Mục tiêu</span><b>5 điểm</b></div>
+<div class="wt">Trọng số 25%</div></div></div>
 
 <h2>Kết quả cuối kỳ</h2><p class="sub">Kỳ đã kết: lượt khách đạt <b>76,2%</b>, doanh thu đạt <b>73,1%</b> mục tiêu.</p>
 </div>
@@ -167,30 +187,40 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 <div class="sm" style="margin-top:8px">Chưa thoả điều kiện lên bậc, cảnh báo hay xuống bậc.</div></div>
 
 <h2>5 chỉ số tạo nên tổng điểm</h2>
-<div class="cards"><div class="card"><div class="lb">Lượt khách <span class="w">trọng số 15%</span></div>
-<div class="row"><div class="big">74,8%</div><span class="sc s1">1</span></div>
-<div class="sm">381 / 2.633 lượt</div>
-<div class="sm">GĐKV 82,6% · chuỗi 83,6%</div>
-<div class="sm">Đóng góp <b>0,15</b> / 0,75 điểm</div><div class="nx">Lên 2 điểm: runrate ≥ 80% · cần thêm 27 lượt khách so với hiện tại</div></div><div class="card"><div class="lb">Doanh thu <span class="w">trọng số 15%</span></div>
-<div class="row"><div class="big">63,5%</div><span class="sc s1">1</span></div>
-<div class="sm">85 tr / 690 tr</div>
-<div class="sm">GĐKV 74,2% · chuỗi 74,3%</div>
-<div class="sm">Đóng góp <b>0,15</b> / 0,75 điểm</div><div class="nx">Lên 2 điểm: runrate ≥ 80% · cần thêm 22 tr so với hiện tại</div></div><div class="card"><div class="lb">Định biên Stylist/Skinner <span class="w">trọng số 20%</span></div>
-<div class="row"><div class="big">94,1%</div><span class="sc s4">4</span></div>
-<div class="sm">16,0 / 17 người</div>
-<div class="sm">GĐKV 82,4% · chuỗi 86,9%</div>
-<div class="sm">Đóng góp <b>0,80</b> / 1,00 điểm</div><div class="nx">Lên 5 điểm: thiếu tối đa 0 người so với mục tiêu 17 · cần thêm 1,0 người</div></div><div class="card"><div class="lb">Feedback CLDV <span class="w">trọng số 25%</span></div>
-<div class="row"><div class="big">0,00%</div><span class="sc s5">5</span></div>
-<div class="sm">tỷ lệ feedback xấu</div>
-<div class="sm">GĐKV 0,22%</div>
-<div class="sm">Đóng góp <b>1,25</b> / 1,25 điểm</div><div class="nx ok">Đang ở mức tối đa</div></div><div class="card"><div class="lb">Điểm vận hành <span class="w">trọng số 25%</span></div>
-<div class="row"><div class="big">—</div><span class="sc s5">5</span></div>
-<div class="sm">điểm quy đổi (mặc định 5)</div>
-<div class="sm">&nbsp;</div>
-<div class="sm">Đóng góp <b>1,25</b> / 1,25 điểm</div><div class="nx ok">Đang ở mức tối đa</div></div></div>
+<div class="cards"><div class="card"><div class="lb"><b>Lượt khách</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">1.916 lượt</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
+<div class="sm">72,8% mục tiêu</div>
+<div class="kv"><span>Số thực tế</span><b>381 lượt</b></div>
+<div class="kv"><span>Mục tiêu</span><b>2.633 lượt</b></div>
+<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Doanh thu</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">426 tr</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
+<div class="sm">61,8% mục tiêu</div>
+<div class="kv"><span>Số thực tế</span><b>85 tr</b></div>
+<div class="kv"><span>Mục tiêu</span><b>690 tr</b></div>
+<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">16,0 người</div><span class="sc s4" title="Điểm quy đổi 4/5">4</span></div>
+<div class="sm">94,1% mục tiêu · giữ nguyên số hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>16,0 người (TB 2 ngày cuối kỳ)</b></div>
+<div class="kv"><span>Mục tiêu</span><b>17 người</b></div>
+<div class="wt">Trọng số 20%</div></div><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">0,00%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
+<div class="sm">tỷ lệ feedback xấu · giữ nguyên tỷ lệ hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>0,00%</b></div>
+<div class="kv"><span>Mục tiêu</span><b>dưới 0,20% (đạt 5 điểm)</b></div>
+<div class="wt">Trọng số 25%</div></div><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
+<div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
+<div class="row"><div class="big">5 điểm</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
+<div class="sm">giữ nguyên điểm hiện tại</div>
+<div class="kv"><span>Số thực tế</span><b>5 điểm (mặc định)</b></div>
+<div class="kv"><span>Mục tiêu</span><b>5 điểm</b></div>
+<div class="wt">Trọng số 25%</div></div></div>
 
 <h2>Cần đạt bao nhiêu mỗi ngày để kết kỳ ở mức…</h2>
-<p class="sub">Trung bình mỗi ngày trong 25 ngày còn lại để runrate cuối kỳ đạt mức tương ứng (mốc điểm 2/3/4/5 là 80/85/90/95%). Giữ tốc độ hiện tại thì cuối kỳ lượt khách đạt khoảng <b>74,8%</b>, doanh thu khoảng <b>63,5%</b> mục tiêu.</p>
+<p class="sub">Trung bình mỗi ngày trong 25 ngày còn lại để runrate cuối kỳ đạt mức tương ứng (mốc điểm 2/3/4/5 là 80/85/90/95%). Giữ tốc độ hiện tại thì cuối kỳ lượt khách đạt khoảng <b>72,8%</b>, doanh thu khoảng <b>61,8%</b> mục tiêu.</p>
 <div class="tw"><table><thead><tr><th></th><th>TB/ngày hiện tại</th><th>80%</th><th>85%</th><th>90%</th><th>95%</th></tr></thead><tbody><tr><th>Lượt khách</th><td>64</td><td>69</td><td>74</td><td>80</td><td>85</td></tr><tr><th>Doanh thu</th><td>14 tr</td><td>19 tr</td><td>20 tr</td><td>21 tr</td><td>23 tr</td></tr></tbody></table></div>
 </div>
 
