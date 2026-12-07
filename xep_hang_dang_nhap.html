@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xếp hạng salon — Đăng nhập</title>
+<style>
+:root{color-scheme:light}body{margin:0;min-height:100vh;display:grid;place-items:center;background-color:#F8FAFC;background-image:radial-gradient(620px circle at 6% 10%,rgba(96,165,250,.32),transparent 60%),radial-gradient(680px circle at 96% 12%,rgba(244,114,182,.26),transparent 60%),radial-gradient(720px circle at 45% 105%,rgba(52,211,153,.26),transparent 65%);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0F172A}
+form{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:28px;width:min(380px,92vw);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 14px;color:#64748B}input{width:100%;font:inherit;letter-spacing:.08em;padding:11px 12px;border:1px solid #CBD5E1;border-radius:10px;margin-bottom:10px}
+button{width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:10px;background:#2563EB;color:#fff;cursor:pointer}button:disabled{opacity:.6}.err{color:#DC2626;min-height:20px;margin-top:8px}
+</style></head><body>
+<form id="f" autocomplete="off"><h1>Xếp hạng salon</h1><p>Nhập mật khẩu của bạn để vào trang xếp hạng riêng.</p><input id="pw" type="password" placeholder="Mật khẩu" autofocus><button id="b" type="submit">Vào xem</button><div class="err" id="e" role="alert"></div></form>
+<script>
+const MAP={"f3365523782bb2f26b54cf410cb8ad96": "xep_hang_salon.html", "b27473efdfe5bb6e8528e42febc3d2d4": "xh/g_1.html", "1c6189ad15c9dedbc92634defc7f5707": "xh/g_2.html", "cd4b977884abf14260c6361f41d57c77": "xh/g_3.html", "2743b72ad356e0b567924d7c0763c109": "xh/g_4.html", "022ee7eb2f716956c34cd0d305f6a46c": "xh/g_5.html", "d89b568091ade60811067066f9d5a055": "xh/g_6.html", "7fb6289c2560c8025477a07b9a5b10a5": "xh/g_7.html", "d46abb6fcd2b5af667b2927f75897abc": "xh/s_2.html", "d854b8fe5630326301207a6739e10506": "xh/s_11.html", "715ddaef22179a7045a480ea5c497655": "xh/s_12.html", "fd24435493a72358e541fa6cd067ad12": "xh/s_20.html", "0d611d75accd20aa5d1c15757d84fb70": "xh/s_21.html", "775da92f25f5529b2c9b9607d4cb3e43": "xh/s_22.html", "fc156515351a45e604ebd6098d6cb208": "xh/s_44.html", "b2b5ecc594a75d368b96a736044f048f": "xh/s_45.html", "37b3fca13cbaac3c932e691e9497b124": "xh/s_46.html", "0358e805ad5a7a48a0d29e74674f10e2": "xh/s_47.html", "daa32441536c493a16254d9c2da52b11": "xh/s_51.html", "433b41d4eb5d22c5a52c859ee2a845ad": "xh/s_58.html", "0a56bc1666e4c6eeb2934ada4a7306d7": "xh/s_60.html", "daab1c05ab2c316ec11e1c983dfaf505": "xh/s_61.html", "990e176186166c59352c9d27838a88d6": "xh/s_63.html", "36f66fd84db4c94eb4eaad1ff3588048": "xh/s_65.html", "aec6603bc6df53aefe2329afd3e75c5f": "xh/s_69.html", "4021fc4bb82352345a476eb503c6b9fb": "xh/s_72.html", "5416fa6db0ab0e1515d16ef7fcc99e90": "xh/s_85.html", "15c6b29f488641ef16d9a4c9bf47cee9": "xh/s_106.html", "cdf319a91a1ec77dc20a792c1816de36": "xh/s_141.html", "4513484564a387a4d6e31a166be2d6cb": "xh/s_143.html", "0f8bac41cfd957f1682d89a8271a5290": "xh/s_144.html", "78af278662a646ddd617d61b1e9b084c": "xh/s_145.html", "5f3d7503d223e1f01cd07c4c67b45cec": "xh/s_146.html", "06d7f3b305410609d040c5c4e5395d29": "xh/s_147.html", "1a08b764ba453a38ddbb41f845b63ac8": "xh/s_179.html", "0d086ea24b89d536a73bebeb7c8682ba": "xh/s_182.html", "64764cf50b304e0a87fb1722f35f8786": "xh/s_184.html", "d954caa30338d6c631a5371a42f4c46a": "xh/s_187.html", "f2cb3132b32abe6134438a7ee1b4732c": "xh/s_188.html", "24a5b546a4dea11a70cf8ec927b2fe61": "xh/s_192.html", "a9f7e0a47f490a5f58d62330bb8b0d82": "xh/s_193.html", "6a869809623acd73a60cc30e6c7cfb97": "xh/s_194.html", "11fed4b1db32462cb5a5171e2fce9287": "xh/s_196.html", "fe85e2c6224d222b512e21320c2b524c": "xh/s_197.html", "08f99babe9faebfd69a7fabdcb97e32a": "xh/s_199.html", "111531db54130b31a2fd838b35b94174": "xh/s_200.html", "d35574ce9c2c36b99ded52ebb8d7480d": "xh/s_201.html", "16026a069ea672bca6cb81f58c20b637": "xh/s_204.html", "6ef38bd4167c947a2da76322f123a1e9": "xh/s_210.html", "67fb786264ea9570d038df6d988c64dc": "xh/s_212.html", "025ea6f60196e8f7520be4fa07d074f3": "xh/s_228.html", "dca9087a769ac0021ace7937968e1b1b": "xh/s_230.html", "49b698061e785f450c2fbd9e3f3576cf": "xh/s_231.html", "60afdf14c939e737efb875fbcac8cbf7": "xh/s_232.html", "c5175c214dfb7a0e776d6b09516d58ed": "xh/s_233.html", "dad81c302d947bae7f4fa4aa7ee18996": "xh/s_239.html", "1ee39c74f40e751c0fa66bde91e8825b": "xh/s_240.html", "110090bf3d0a33a39970f8793a93c29e": "xh/s_244.html", "dd0060f859a74d99812a00f3bb60ed63": "xh/s_245.html", "5f2e3b8f77d34a43129d84d3d8e37061": "xh/s_247.html", "5ddc5af0b1ede6f24bdb86f4a1389d99": "xh/s_249.html", "82c7738c9aa77e9cde88a9cd08ce949d": "xh/s_250.html", "37e925c7f07041ef9d035fbf29e0f427": "xh/s_274.html", "501ca0a529d45f33582c581b5dfaf925": "xh/s_302.html"};
+const hex=u=>Array.from(new Uint8Array(u)).map(x=>x.toString(16).padStart(2,'0')).join('');
+async function key(pw){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('xh-lookup-v1'),iterations:200000,hash:'SHA-256'},km,128));
+}
+document.getElementById('f').onsubmit=async ev=>{
+  ev.preventDefault();const pw=document.getElementById('pw').value.trim().toUpperCase(),e=document.getElementById('e'),b=document.getElementById('b');
+  e.textContent='';b.disabled=true;
+  try{
+    const to=MAP[await key(pw)];
+    if(!to){e.textContent='Sai mật khẩu.';b.disabled=false;return}
+    try{sessionStorage.setItem('xhs-pw',pw)}catch(x){}
+    location.href=to;
+  }catch(x){e.textContent=window.crypto&&crypto.subtle?'Có lỗi, thử lại.':'Trình duyệt không hỗ trợ — hãy mở bằng https.';b.disabled=false}
+};
+try{sessionStorage.removeItem('xhs-pw')}catch(x){}
+</script></body></html>
