@@ -3,7 +3,7 @@
 <title>Xếp hạng salon 10 TP</title>
 <style>
 :root{color-scheme:light;--bg:#F8FAFC;--surface:#FFFFFF;--ink:#0F172A;--ink2:#475569;--muted:#64748B;--line:#E2E8F0;--accent:#2563EB;--neg:#DC2626;--pos:#059669;
---ap:#1E3A8A;--a:#2563EB;--b:#94A3B8;--c:#F59E0B;--d:#DC2626;--ink-on:#fff;--ink-on-b:#0F172A;
+--ap:#7c3aed;--a:#059669;--b:#facc15;--c:#dc2626;--d:#2563eb;--ink-on:#fff;--ink-on-b:#0F172A;
 --s1:rgba(37,99,235,.20);--s2:rgba(220,38,38,.20);--s3:rgba(234,179,8,.28);--s4:rgba(5,150,105,.20);--s5:rgba(124,58,237,.22)}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background-color:#F8FAFC;background-image:radial-gradient(620px circle at 6% 10%,rgba(96,165,250,.32),transparent 60%),radial-gradient(680px circle at 96% 12%,rgba(244,114,182,.26),transparent 60%),radial-gradient(720px circle at 45% 105%,rgba(52,211,153,.26),transparent 65%);background-repeat:no-repeat;background-attachment:fixed;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 .wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0}h2{font-size:16px;margin:28px 0 8px}h3{font-size:14px
 .lb{color:var(--ink2);font-size:13px}.w{color:var(--muted);font-size:12px;margin-left:6px}
 .big{font-size:26px;font-weight:650;line-height:1.2}.row{display:flex;align-items:center;gap:10px;margin:4px 0}
 .rk{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;font-size:18px;vertical-align:middle}
-.rk-Aplus{background:var(--ap);color:var(--ink-on)}.rk-A{background:var(--a);color:var(--ink-on)}.rk-B{background:var(--b);color:var(--ink-on-b)}.rk-C{background:var(--c);color:#0b0b0b}.rk-D{background:var(--d);color:#fff}
+.rk-Aplus{background:var(--ap);color:var(--ink-on)}.rk-A{background:var(--a);color:var(--ink-on)}.rk-B{background:var(--b);color:var(--ink-on-b)}.rk-C{background:var(--c);color:#fff}.rk-D{background:var(--d);color:#fff}
 .sm{color:var(--ink2);font-size:13px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .sc{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;font-weight:700}
@@ -29,7 +29,7 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 .lst{margin:6px 0 0;padding-left:20px}.lst li{margin:3px 0}.notes{color:var(--ink2);font-size:13px;padding-left:18px}.notes li{margin:4px 0}
 .tw{overflow-x:auto}
 </style>
-<style>.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}#mSel{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.qrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.qm{min-width:96px;text-align:center}.qres{display:inline-block;padding:3px 14px;border-radius:999px;font-weight:700}.qup{background:var(--s4)}.qdown{background:var(--d);color:#fff}.qwarn{background:var(--c);color:#0b0b0b}.qnone{background:var(--s3)}.qres-box{margin-left:auto}.tabs{display:flex;gap:6px;margin:16px 0 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tabs button{font:inherit;font-weight:600;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer}.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}.tab[hidden]{display:none}tr.me th,tr.me td{background:var(--s4);font-weight:600}.tpeer td,.tpeer th{white-space:nowrap}</style>
+<style>.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}#mSel{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.qrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.qm{min-width:96px;text-align:center}.qres{display:inline-block;padding:3px 14px;border-radius:999px;font-weight:700}.qup{background:var(--s4)}.qdown{background:#dc2626;color:#fff}.qwarn{background:#f59e0b;color:#0b0b0b}.qnone{background:var(--s3)}.qres-box{margin-left:auto}.tabs{display:flex;gap:6px;margin:16px 0 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tabs button{font:inherit;font-weight:600;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer}.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}.tab[hidden]{display:none}tr.me th,tr.me td{background:var(--s4);font-weight:600}.tpeer td,.tpeer th{white-space:nowrap}</style>
 </head><body><div class="wrap">
 <div class="top"><div><h1>Salon 10 TP</h1><div class="chips"><span class="chip">Bản demo xem riêng</span><span class="chip">Cập nhật lúc 12h trưa, thứ Hai – thứ Bảy</span></div></div><select id="mSel" aria-label="Chọn tháng"><option value='2026-10'>Tháng 10/2026</option><option value='2026-11'>Tháng 11/2026</option><option value='2026-12' selected>Tháng 12/2026 (đến 06/12)</option></select></div>
 <nav class="tabs" id="tabs"><button data-t="vung">Tổng quan vùng</button><button data-t="kpi" class="on">KPI salon</button><button data-t="vh">Vận hành salon</button></nav>
