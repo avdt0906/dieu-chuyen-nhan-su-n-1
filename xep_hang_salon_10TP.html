@@ -29,7 +29,7 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 .lst{margin:6px 0 0;padding-left:20px}.lst li{margin:3px 0}.notes{color:var(--ink2);font-size:13px;padding-left:18px}.notes li{margin:4px 0}
 .tw{overflow-x:auto}
 </style>
-<style>.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}#mSel{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.qrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.qm{min-width:96px;text-align:center}.qres{display:inline-block;padding:3px 14px;border-radius:999px;font-weight:700}.qup{background:var(--s4)}.qdown{background:#dc2626;color:#fff}.qwarn{background:#f59e0b;color:#0b0b0b}.qnone{background:var(--s3)}.qres-box{margin-left:auto}.hr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.upd{font-size:12px;color:var(--muted);text-align:right}.tabs{display:flex;gap:6px;margin:16px 0 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tabs button{font:inherit;font-weight:600;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer}.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}.tab[hidden]{display:none}tr.me th,tr.me td{background:var(--s4);font-weight:600}.tpeer td,.tpeer th{white-space:nowrap}.hlhead,.hlrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.hlhead{color:var(--ink2);font-size:13px;font-weight:600;margin-bottom:6px}.hlhead div:nth-child(2){text-align:center}.hlhead div:nth-child(3){text-align:right}.hlrow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.hlC{text-align:center}.hlR{text-align:right}.hl{margin:2px 0}@media (max-width:640px){.hlhead{display:none}.hlrow{grid-template-columns:1fr}.hlC,.hlR{text-align:left}.hlC{order:-1}}</style>
+<style>.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}#mSel{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.qrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.qm{min-width:96px;text-align:center}.qres{display:inline-block;padding:3px 14px;border-radius:999px;font-weight:700}.qup{background:var(--s4)}.qdown{background:#dc2626;color:#fff}.qwarn{background:#f59e0b;color:#0b0b0b}.qnone{background:var(--s3)}.qres-box{margin-left:auto}.hr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.upd{font-size:12px;color:var(--muted);text-align:right}.tabs{display:flex;gap:6px;margin:16px 0 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tabs button{font:inherit;font-weight:600;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer}.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}.tab[hidden]{display:none}tr.me th,tr.me td{background:var(--s4);font-weight:600}.tpeer td,.tpeer th{white-space:nowrap}.hlhead,.hlrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.hlhead{color:var(--ink2);font-size:13px;font-weight:600;margin-bottom:6px}.hlhead div:nth-child(2){text-align:center}.hlhead div:nth-child(3){text-align:right}.hlrow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.hlC{text-align:center}.hlC .card{text-align:left}.hlL{text-align:left}.hlR{text-align:right}.hl{margin:2px 0}@media (max-width:640px){.hlhead{display:none}.hlrow{grid-template-columns:1fr}.hlC,.hlR{text-align:left}.hlC{order:-1}}</style>
 </head><body><div class="wrap">
 <div class="top"><div><h1>Salon 10 TP</h1><div class="chips"><span class="chip">Bản demo xem riêng</span><span class="chip">Cập nhật lúc 12h trưa, thứ Hai – thứ Bảy</span></div></div><div class="hr"><div class="upd" id="upd">Cập nhật 07/12/2026 · dữ liệu đến 06/12</div><select id="mSel" aria-label="Chọn tháng"><option value='2026-10' data-upd='Cập nhật 01/11/2026 · dữ liệu đến 31/10'>Tháng 10/2026</option><option value='2026-11' data-upd='Cập nhật 03/12/2026 · dữ liệu đến 30/11'>Tháng 11/2026</option><option value='2026-12' data-upd='Cập nhật 07/12/2026 · dữ liệu đến 06/12' selected>Tháng 12/2026 (đến 06/12)</option></select></div></div>
 <nav class="tabs" id="tabs"><button data-t="vung">Tổng quan vùng</button><button data-t="kpi" class="on">KPI salon</button><button data-t="vh">Vận hành salon</button></nav>
@@ -51,37 +51,37 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 <div class="sm" style="margin-top:8px">Chưa thoả điều kiện lên bậc, cảnh báo hay xuống bậc.</div></div>
 
 <h2>5 chỉ số tạo nên tổng điểm</h2>
-<div class="cards"><div class="card"><div class="lb"><b>Lượt khách</b></div>
+<div class='hlhead'><div>Điểm chưa tốt</div><div>Chỉ số</div><div>Điểm tốt</div></div><div class='hlrow'><div class='hlL'><div class='hl'>Đạt 2/5 điểm — cần runrate ≥ 85% để lên 3 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Lượt khách</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">84,7%</div><span class="sc s2" title="Điểm quy đổi 2/5">2</span></div>
 <div class="sm">dự kiến cuối tháng so với mục tiêu</div>
 <div class="kv"><span>Số thực tế</span><b>2.069 lượt</b></div>
 <div class="kv"><span>Mục tiêu</span><b>2.444 lượt</b></div>
-<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Doanh thu</b></div>
+<div class="wt">Trọng số 15%</div></div></div><div class='hlR'><div class='hl'>84,7% — tốt hơn trung bình vùng (82,7%)</div><div class='hl'>84,7% — tốt hơn trung bình chuỗi (79,1%)</div><div class='hl'>Xếp 3/9 trong vùng</div><div class='hl'>Xếp 7/56 trong chuỗi</div></div></div><div class='hlrow'><div class='hlL'><div class='hl'>Đạt 1/5 điểm — cần runrate ≥ 80% để lên 2 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Doanh thu</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">79,7%</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
 <div class="sm">dự kiến cuối tháng so với mục tiêu</div>
 <div class="kv"><span>Số thực tế</span><b>485 tr</b></div>
 <div class="kv"><span>Mục tiêu</span><b>608 tr</b></div>
-<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
+<div class="wt">Trọng số 15%</div></div></div><div class='hlR'><div class='hl'>79,7% — tốt hơn trung bình vùng (76,7%)</div><div class='hl'>79,7% — tốt hơn trung bình chuỗi (73,5%)</div><div class='hl'>Xếp 3/9 trong vùng</div><div class='hl'>Xếp 7/56 trong chuỗi</div></div></div><div class='hlrow'><div class='hlL'><div class='hl'>86,7% — chưa bằng trung bình vùng (92,3%)</div><div class='hl'>86,7% — chưa bằng trung bình chuỗi (100,5%)</div><div class='hl'>Xếp 7/9 trong vùng</div><div class='hl'>Xếp 50/56 trong chuỗi</div><div class='hl'>Đạt 3/5 điểm — cần thiếu tối đa 1 người so với mục tiêu 15 để lên 4 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">86,7%</div><span class="sc s3" title="Điểm quy đổi 3/5">3</span></div>
 <div class="sm">so với mục tiêu · giữ nguyên số hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>13,0 người</b></div>
 <div class="kv"><span>Mục tiêu</span><b>15 người</b></div>
-<div class="wt">Trọng số 20%</div></div><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
+<div class="wt">Trọng số 20%</div></div></div><div class='hlR'><div class='hl muted'>—</div></div></div><div class='hlrow'><div class='hlL'><div class='hl muted'>—</div></div><div class='hlC'><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">0,05%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
 <div class="sm">tỷ lệ feedback xấu · giữ nguyên tỷ lệ hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>0,05%</b></div>
 <div class="kv"><span>Mục tiêu</span><b>dưới 0,20% (đạt 5 điểm)</b></div>
-<div class="wt">Trọng số 25%</div></div><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
+<div class="wt">Trọng số 25%</div></div></div><div class='hlR'><div class='hl'>0,05% — tốt hơn trung bình vùng (0,23%)</div><div class='hl'>Xếp 1/9 trong vùng</div><div class='hl'>Xếp 7/56 trong chuỗi</div><div class='hl'>Đạt điểm tối đa 5/5</div></div></div><div class='hlrow'><div class='hlL'><div class='hl muted'>—</div></div><div class='hlC'><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">100%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
 <div class="sm">so với điểm tối đa · giữ nguyên điểm hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>5 điểm (mặc định)</b></div>
 <div class="kv"><span>Mục tiêu</span><b>5 điểm</b></div>
-<div class="wt">Trọng số 25%</div></div></div>
+<div class="wt">Trọng số 25%</div></div></div><div class='hlR'><div class='hl'>Đạt điểm tối đa 5/5 (đang để mặc định)</div></div></div>
 
 </div>
 
@@ -110,37 +110,37 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 <div class="sm" style="margin-top:8px">Chưa thoả điều kiện lên bậc, cảnh báo hay xuống bậc.</div></div>
 
 <h2>5 chỉ số tạo nên tổng điểm</h2>
-<div class="cards"><div class="card"><div class="lb"><b>Lượt khách</b></div>
+<div class='hlhead'><div>Điểm chưa tốt</div><div>Chỉ số</div><div>Điểm tốt</div></div><div class='hlrow'><div class='hlL'><div class='hl'>76,2% — chưa bằng trung bình vùng (77,0%)</div><div class='hl'>76,2% — chưa bằng trung bình chuỗi (80,3%)</div><div class='hl'>Xếp 43/56 trong chuỗi</div><div class='hl'>Giảm so với kết quả T10 (84,7%)</div><div class='hl'>Đạt 1/5 điểm — cần runrate ≥ 80% để lên 2 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Lượt khách</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">76,2%</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
 <div class="sm">dự kiến cuối tháng so với mục tiêu</div>
 <div class="kv"><span>Số thực tế</span><b>1.899 lượt</b></div>
 <div class="kv"><span>Mục tiêu</span><b>2.493 lượt</b></div>
-<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Doanh thu</b></div>
+<div class="wt">Trọng số 15%</div></div></div><div class='hlR'><div class='hl'>Xếp 5/9 trong vùng</div></div></div><div class='hlrow'><div class='hlL'><div class='hl'>73,1% — chưa bằng trung bình chuỗi (74,5%)</div><div class='hl'>Xếp 34/56 trong chuỗi</div><div class='hl'>Giảm so với kết quả T10 (79,7%)</div><div class='hl'>Đạt 1/5 điểm — cần runrate ≥ 80% để lên 2 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Doanh thu</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">73,1%</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
 <div class="sm">dự kiến cuối tháng so với mục tiêu</div>
 <div class="kv"><span>Số thực tế</span><b>460 tr</b></div>
 <div class="kv"><span>Mục tiêu</span><b>628 tr</b></div>
-<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
+<div class="wt">Trọng số 15%</div></div></div><div class='hlR'><div class='hl'>73,1% — tốt hơn trung bình vùng (72,2%)</div><div class='hl'>Xếp 4/9 trong vùng</div></div></div><div class='hlrow'><div class='hlL'><div class='hl muted'>—</div></div><div class='hlC'><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">100,0%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
 <div class="sm">so với mục tiêu · giữ nguyên số hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>16,0 người</b></div>
 <div class="kv"><span>Mục tiêu</span><b>16 người</b></div>
-<div class="wt">Trọng số 20%</div></div><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
+<div class="wt">Trọng số 20%</div></div></div><div class='hlR'><div class='hl'>100,0% — tốt hơn trung bình vùng (93,7%)</div><div class='hl'>100,0% — tốt hơn trung bình chuỗi (96,6%)</div><div class='hl'>Xếp 2/9 trong vùng</div><div class='hl'>Xếp 13/56 trong chuỗi</div><div class='hl'>Tăng so với kết quả T10 (86,7%)</div><div class='hl'>Đạt điểm tối đa 5/5</div></div></div><div class='hlrow'><div class='hlL'><div class='hl'>Tăng so với T10 (0,05%)</div></div><div class='hlC'><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">0,16%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
 <div class="sm">tỷ lệ feedback xấu · giữ nguyên tỷ lệ hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>0,16%</b></div>
 <div class="kv"><span>Mục tiêu</span><b>dưới 0,20% (đạt 5 điểm)</b></div>
-<div class="wt">Trọng số 25%</div></div><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
+<div class="wt">Trọng số 25%</div></div></div><div class='hlR'><div class='hl'>0,16% — tốt hơn trung bình vùng (0,27%)</div><div class='hl'>Xếp 2/9 trong vùng</div><div class='hl'>Xếp 18/56 trong chuỗi</div><div class='hl'>Đạt điểm tối đa 5/5</div></div></div><div class='hlrow'><div class='hlL'><div class='hl muted'>—</div></div><div class='hlC'><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">100%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
 <div class="sm">so với điểm tối đa · giữ nguyên điểm hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>5 điểm (mặc định)</b></div>
 <div class="kv"><span>Mục tiêu</span><b>5 điểm</b></div>
-<div class="wt">Trọng số 25%</div></div></div>
+<div class="wt">Trọng số 25%</div></div></div><div class='hlR'><div class='hl'>Đạt điểm tối đa 5/5 (đang để mặc định)</div></div></div>
 
 </div>
 
@@ -170,37 +170,37 @@ td.ok{color:var(--pos);font-weight:600}td.bad{color:var(--neg);font-weight:600}
 <div class="sm" style="margin-top:8px">Chưa thoả điều kiện lên bậc, cảnh báo hay xuống bậc.</div></div>
 
 <h2>5 chỉ số tạo nên tổng điểm</h2>
-<div class="cards"><div class="card"><div class="lb"><b>Lượt khách</b></div>
+<div class='hlhead'><div>Điểm chưa tốt</div><div>Chỉ số</div><div>Điểm tốt</div></div><div class='hlrow'><div class='hlL'><div class='hl'>74,8% — chưa bằng trung bình vùng (82,6%)</div><div class='hl'>74,8% — chưa bằng trung bình chuỗi (83,6%)</div><div class='hl'>Xếp 8/9 trong vùng</div><div class='hl'>Xếp 51/56 trong chuỗi</div><div class='hl'>Giảm so với kết quả T11 (76,2%)</div><div class='hl'>Đạt 1/5 điểm — cần runrate ≥ 80% để lên 2 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Lượt khách</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">72,8%</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
 <div class="sm">dự kiến cuối tháng so với mục tiêu</div>
 <div class="kv"><span>Số thực tế</span><b>381 lượt</b></div>
 <div class="kv"><span>Mục tiêu</span><b>2.633 lượt</b></div>
-<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Doanh thu</b></div>
+<div class="wt">Trọng số 15%</div></div></div><div class='hlR'><div class='hl muted'>—</div></div></div><div class='hlrow'><div class='hlL'><div class='hl'>63,5% — chưa bằng trung bình vùng (74,2%)</div><div class='hl'>63,5% — chưa bằng trung bình chuỗi (74,3%)</div><div class='hl'>Xếp 9/9 trong vùng</div><div class='hl'>Xếp 54/56 trong chuỗi</div><div class='hl'>Giảm so với kết quả T11 (73,1%)</div><div class='hl'>Đạt 1/5 điểm — cần runrate ≥ 80% để lên 2 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Doanh thu</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">61,8%</div><span class="sc s1" title="Điểm quy đổi 1/5">1</span></div>
 <div class="sm">dự kiến cuối tháng so với mục tiêu</div>
 <div class="kv"><span>Số thực tế</span><b>85 tr</b></div>
 <div class="kv"><span>Mục tiêu</span><b>690 tr</b></div>
-<div class="wt">Trọng số 15%</div></div><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
+<div class="wt">Trọng số 15%</div></div></div><div class='hlR'><div class='hl muted'>—</div></div></div><div class='hlrow'><div class='hlL'><div class='hl'>Giảm so với kết quả T11 (100,0%)</div><div class='hl'>Đạt 4/5 điểm — cần đủ định biên theo mục tiêu (17 người) để lên 5 điểm</div></div><div class='hlC'><div class="card"><div class="lb"><b>Định biên Stylist/Skinner</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">94,1%</div><span class="sc s4" title="Điểm quy đổi 4/5">4</span></div>
 <div class="sm">so với mục tiêu · giữ nguyên số hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>16,0 người</b></div>
 <div class="kv"><span>Mục tiêu</span><b>17 người</b></div>
-<div class="wt">Trọng số 20%</div></div><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
+<div class="wt">Trọng số 20%</div></div></div><div class='hlR'><div class='hl'>94,1% — tốt hơn trung bình vùng (82,4%)</div><div class='hl'>94,1% — tốt hơn trung bình chuỗi (86,9%)</div><div class='hl'>Xếp 3/9 trong vùng</div><div class='hl'>Xếp 20/56 trong chuỗi</div></div></div><div class='hlrow'><div class='hlL'><div class='hl muted'>—</div></div><div class='hlC'><div class="card"><div class="lb"><b>Feedback CLDV</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">0,00%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
 <div class="sm">tỷ lệ feedback xấu · giữ nguyên tỷ lệ hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>0,00%</b></div>
 <div class="kv"><span>Mục tiêu</span><b>dưới 0,20% (đạt 5 điểm)</b></div>
-<div class="wt">Trọng số 25%</div></div><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
+<div class="wt">Trọng số 25%</div></div></div><div class='hlR'><div class='hl'>0,00% — tốt hơn trung bình vùng (0,22%)</div><div class='hl'>Xếp 1/9 trong vùng</div><div class='hl'>Xếp 1/56 trong chuỗi</div><div class='hl'>Giảm so với T11 (0,16%)</div><div class='hl'>Đạt điểm tối đa 5/5</div></div></div><div class='hlrow'><div class='hlL'><div class='hl muted'>—</div></div><div class='hlC'><div class="card"><div class="lb"><b>Điểm vận hành</b></div>
 <div class="cl">Runrate cuối tháng (nếu giữ như hiện tại)</div>
 <div class="row"><div class="big">100%</div><span class="sc s5" title="Điểm quy đổi 5/5">5</span></div>
 <div class="sm">so với điểm tối đa · giữ nguyên điểm hiện tại</div>
 <div class="kv"><span>Số thực tế</span><b>5 điểm (mặc định)</b></div>
 <div class="kv"><span>Mục tiêu</span><b>5 điểm</b></div>
-<div class="wt">Trọng số 25%</div></div></div>
+<div class="wt">Trọng số 25%</div></div></div><div class='hlR'><div class='hl'>Đạt điểm tối đa 5/5 (đang để mặc định)</div></div></div>
 
 </div>
 
