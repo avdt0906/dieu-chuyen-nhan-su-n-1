@@ -424,6 +424,8 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
 .party-amt b{font-size:1.1rem;font-weight:900;color:#b4234a;white-space:nowrap}
 .party-pic{position:relative;width:100%;max-width:156px;aspect-ratio:720/680;overflow:hidden}
 .party-gif{position:absolute;left:-8.33%;top:-10.29%;width:111.11%;max-width:none;height:auto;display:block}
+.side .tam{display:block;font-size:.62rem;font-weight:700;color:var(--muted);margin-top:-4px}
+.pctv{line-height:1.15}
 </style>
 </head>
 <body>
@@ -432,7 +434,7 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
     <div class="hero-content">
       <div class="hero-meta">
         <span class="brand">30SHINE</span>
-        <span class="period"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>02/11 – 22/11/2026</span>
+        <span class="period"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>07/12 – 27/12/2026</span>
       </div>
       <h1>Quỹ party <span>vùng</span></h1>
       <p class="sub">Nhân sự góp theo từng chặng. Công ty thưởng theo hệ số hoàn thành mục tiêu doanh thu vùng. Cùng thi đua qua 3 chặng và thách đấu liên vùng để tăng quỹ party.</p>
@@ -554,6 +556,7 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
       <div class="row actions">
         <button class="sec" id="btnTpl"><span aria-hidden="true">⬇</span> Tải file mẫu</button>
         <button class="sec" id="btnDemoFile"><span aria-hidden="true">⬇</span> Tải file demo (có số liệu)</button>
+        <button class="sec" id="btnT12"><span aria-hidden="true">↻</span> Dữ liệu tháng 12 (mặc định)</button>
         <button class="demo" id="btnDemoLoad"><span aria-hidden="true">▶</span> Chạy thử bằng dữ liệu demo</button>
       </div>
       <div class="row file-row">
@@ -613,16 +616,33 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
 </main>
 
 <script>
-const DEMO = {"ns": [["Vùng Quỳnh", "V1-01", "Nhân sự mẫu V1-01", 30000, 80000, 50000], ["Vùng Quỳnh", "V1-02", "Nhân sự mẫu V1-02", 50000, 50000, 120000], ["Vùng Quỳnh", "V1-03", "Nhân sự mẫu V1-03", 0, 80000, 140000], ["Vùng Quỳnh", "V1-04", "Nhân sự mẫu V1-04", 20000, 30000, 140000], ["Vùng Quỳnh", "V1-05", "Nhân sự mẫu V1-05", 0, 80000, 100000], ["Vùng Quỳnh", "V1-06", "Nhân sự mẫu V1-06", 0, 30000, 100000], ["Vùng Quỳnh", "V1-07", "Nhân sự mẫu V1-07", 50000, 80000, 140000], ["Vùng Quỳnh", "V1-08", "Nhân sự mẫu V1-08", 30000, 80000, 50000], ["Vùng Quỳnh", "V1-09", "Nhân sự mẫu V1-09", 50000, 30000, 100000], ["Vùng Quỳnh", "V1-10", "Nhân sự mẫu V1-10", 50000, 60000, 140000], ["Vùng Quỳnh", "V1-11", "Nhân sự mẫu V1-11", 50000, 30000, 120000], ["Vùng Quỳnh", "V1-12", "Nhân sự mẫu V1-12", 50000, 30000, 140000], ["Vùng Sang", "V2-01", "Nhân sự mẫu V2-01", 30000, 80000, 120000], ["Vùng Sang", "V2-02", "Nhân sự mẫu V2-02", 50000, 60000, 100000], ["Vùng Sang", "V2-03", "Nhân sự mẫu V2-03", 20000, 50000, 140000], ["Vùng Sang", "V2-04", "Nhân sự mẫu V2-04", 30000, 80000, 100000], ["Vùng Sang", "V2-05", "Nhân sự mẫu V2-05", 20000, 80000, 120000], ["Vùng Sang", "V2-06", "Nhân sự mẫu V2-06", 50000, 80000, 120000], ["Vùng Sang", "V2-07", "Nhân sự mẫu V2-07", 50000, 80000, 140000], ["Vùng Sang", "V2-08", "Nhân sự mẫu V2-08", 30000, 80000, 120000], ["Vùng Sang", "V2-09", "Nhân sự mẫu V2-09", 30000, 80000, 100000], ["Vùng Sang", "V2-10", "Nhân sự mẫu V2-10", 20000, 60000, 140000], ["Vùng Sang", "V2-11", "Nhân sự mẫu V2-11", 30000, 30000, 100000], ["Vùng Cường", "V3-01", "Nhân sự mẫu V3-01", 50000, 80000, 50000], ["Vùng Cường", "V3-02", "Nhân sự mẫu V3-02", 20000, 80000, 50000], ["Vùng Cường", "V3-03", "Nhân sự mẫu V3-03", 50000, 50000, 120000], ["Vùng Cường", "V3-04", "Nhân sự mẫu V3-04", 30000, 80000, 50000], ["Vùng Cường", "V3-05", "Nhân sự mẫu V3-05", 30000, 60000, 50000], ["Vùng Cường", "V3-06", "Nhân sự mẫu V3-06", 50000, 80000, 50000], ["Vùng Cường", "V3-07", "Nhân sự mẫu V3-07", 30000, 80000, 140000], ["Vùng Cường", "V3-08", "Nhân sự mẫu V3-08", 50000, 50000, 50000], ["Vùng Cường", "V3-09", "Nhân sự mẫu V3-09", 20000, 60000, 140000], ["Vùng Cường", "V3-10", "Nhân sự mẫu V3-10", 50000, 30000, 100000], ["Vùng Cường", "V3-11", "Nhân sự mẫu V3-11", 20000, 80000, 50000], ["Vùng Gấm", "V4-01", "Nhân sự mẫu V4-01", 20000, 60000, 140000], ["Vùng Gấm", "V4-02", "Nhân sự mẫu V4-02", 20000, 60000, 50000], ["Vùng Gấm", "V4-03", "Nhân sự mẫu V4-03", 50000, 60000, 50000], ["Vùng Gấm", "V4-04", "Nhân sự mẫu V4-04", 50000, 60000, 50000], ["Vùng Gấm", "V4-05", "Nhân sự mẫu V4-05", 50000, 60000, 50000], ["Vùng Gấm", "V4-06", "Nhân sự mẫu V4-06", 50000, 80000, 140000], ["Vùng Gấm", "V4-07", "Nhân sự mẫu V4-07", 0, 80000, 50000], ["Vùng Gấm", "V4-08", "Nhân sự mẫu V4-08", 20000, 30000, 140000], ["Vùng Gấm", "V4-09", "Nhân sự mẫu V4-09", 50000, 80000, 100000], ["Vùng Quang", "V5-01", "Nhân sự mẫu V5-01", 50000, 50000, 50000], ["Vùng Quang", "V5-02", "Nhân sự mẫu V5-02", 50000, 80000, 50000], ["Vùng Quang", "V5-03", "Nhân sự mẫu V5-03", 0, 80000, 140000], ["Vùng Quang", "V5-04", "Nhân sự mẫu V5-04", 30000, 60000, 50000], ["Vùng Quang", "V5-05", "Nhân sự mẫu V5-05", 50000, 50000, 120000], ["Vùng Quang", "V5-06", "Nhân sự mẫu V5-06", 0, 30000, 140000], ["Vùng Quang", "V5-07", "Nhân sự mẫu V5-07", 50000, 50000, 140000], ["Vùng Quang", "V5-08", "Nhân sự mẫu V5-08", 50000, 60000, 120000], ["Vùng Quang", "V5-09", "Nhân sự mẫu V5-09", 50000, 30000, 50000], ["Vùng Quang", "V5-10", "Nhân sự mẫu V5-10", 50000, 80000, 100000], ["Vùng Quang", "V5-11", "Nhân sự mẫu V5-11", 50000, 30000, 120000], ["Vùng Quang", "V5-12", "Nhân sự mẫu V5-12", 20000, 80000, 120000], ["Vùng Quyền", "V6-01", "Nhân sự mẫu V6-01", 30000, 80000, 50000], ["Vùng Quyền", "V6-02", "Nhân sự mẫu V6-02", 20000, 30000, 140000], ["Vùng Quyền", "V6-03", "Nhân sự mẫu V6-03", 0, 60000, 140000], ["Vùng Quyền", "V6-04", "Nhân sự mẫu V6-04", 50000, 30000, 140000], ["Vùng Quyền", "V6-05", "Nhân sự mẫu V6-05", 20000, 60000, 100000], ["Vùng Quyền", "V6-06", "Nhân sự mẫu V6-06", 30000, 30000, 120000], ["Vùng Quyền", "V6-07", "Nhân sự mẫu V6-07", 20000, 30000, 100000], ["Vùng Quyền", "V6-08", "Nhân sự mẫu V6-08", 30000, 80000, 100000], ["Vùng Đức", "V7-01", "Nhân sự mẫu V7-01", 50000, 80000, 140000], ["Vùng Đức", "V7-02", "Nhân sự mẫu V7-02", 20000, 80000, 140000], ["Vùng Đức", "V7-03", "Nhân sự mẫu V7-03", 30000, 30000, 140000], ["Vùng Đức", "V7-04", "Nhân sự mẫu V7-04", 50000, 50000, 100000], ["Vùng Đức", "V7-05", "Nhân sự mẫu V7-05", 20000, 30000, 50000], ["Vùng Đức", "V7-06", "Nhân sự mẫu V7-06", 30000, 80000, 140000], ["Vùng Đức", "V7-07", "Nhân sự mẫu V7-07", 20000, 80000, 100000], ["Vùng Đức", "V7-08", "Nhân sự mẫu V7-08", 0, 50000, 140000], ["Vùng Đức", "V7-09", "Nhân sự mẫu V7-09", 0, 30000, 140000], ["Vùng Đức", "V7-10", "Nhân sự mẫu V7-10", 20000, 80000, 50000], ["Vùng Đức", "V7-11", "Nhân sự mẫu V7-11", 0, 80000, 120000]], "dt": [["Vùng Quỳnh", "Salon mẫu V1-1", 311955000, 266604000, 296117000], ["Vùng Quỳnh", "Salon mẫu V1-2", 317217000, 304239000, 304993000], ["Vùng Quỳnh", "Salon mẫu V1-3", 248302000, 254570000, 260674000], ["Vùng Quỳnh", "Salon mẫu V1-4", 229372000, 279218000, 213943000], ["Vùng Quỳnh", "Salon mẫu V1-5", 247331000, 241892000, 303835000], ["Vùng Quỳnh", "Salon mẫu V1-6", 255202000, 292676000, 304618000], ["Vùng Quỳnh", "Salon mẫu V1-7", 305371000, 278041000, 255940000], ["Vùng Sang", "Salon mẫu V2-1", 280321000, 349269000, 321694000], ["Vùng Sang", "Salon mẫu V2-2", 282432000, 343384000, 272695000], ["Vùng Sang", "Salon mẫu V2-3", 319488000, 276994000, 373172000], ["Vùng Sang", "Salon mẫu V2-4", 311466000, 335238000, 323069000], ["Vùng Sang", "Salon mẫu V2-5", 298175000, 337412000, 351447000], ["Vùng Sang", "Salon mẫu V2-6", 308821000, 306545000, 298130000], ["Vùng Sang", "Salon mẫu V2-7", 276977000, 314959000, 258983000], ["Vùng Cường", "Salon mẫu V3-1", 261371000, 395388000, 315142000], ["Vùng Cường", "Salon mẫu V3-2", 325130000, 326555000, 340893000], ["Vùng Cường", "Salon mẫu V3-3", 282025000, 348496000, 257409000], ["Vùng Cường", "Salon mẫu V3-4", 347881000, 301462000, 254912000], ["Vùng Cường", "Salon mẫu V3-5", 321740000, 323510000, 350967000], ["Vùng Cường", "Salon mẫu V3-6", 260584000, 354680000, 278826000], ["Vùng Cường", "Salon mẫu V3-7", 343409000, 301789000, 300469000], ["Vùng Gấm", "Salon mẫu V4-1", 321503000, 368564000, 362481000], ["Vùng Gấm", "Salon mẫu V4-2", 399020000, 375367000, 286531000], ["Vùng Gấm", "Salon mẫu V4-3", 343189000, 356045000, 320021000], ["Vùng Gấm", "Salon mẫu V4-4", 388483000, 326070000, 300616000], ["Vùng Gấm", "Salon mẫu V4-5", 315371000, 296830000, 280524000], ["Vùng Gấm", "Salon mẫu V4-6", 332064000, 279945000, 338536000], ["Vùng Gấm", "Salon mẫu V4-7", 371321000, 274179000, 409221000], ["Vùng Quang", "Salon mẫu V5-1", 354572000, 293935000, 424368000], ["Vùng Quang", "Salon mẫu V5-2", 437903000, 388189000, 400277000], ["Vùng Quang", "Salon mẫu V5-3", 463976000, 311893000, 433202000], ["Vùng Quang", "Salon mẫu V5-4", 482698000, 363786000, 400439000], ["Vùng Quang", "Salon mẫu V5-5", 385919000, 416644000, 341415000], ["Vùng Quang", "Salon mẫu V5-6", 363134000, 393040000, 317534000], ["Vùng Quang", "Salon mẫu V5-7", 366378000, 382513000, 450565000], ["Vùng Quyền", "Salon mẫu V6-1", 402539000, 419330000, 382190000], ["Vùng Quyền", "Salon mẫu V6-2", 361401000, 444331000, 399506000], ["Vùng Quyền", "Salon mẫu V6-3", 371498000, 397787000, 416136000], ["Vùng Quyền", "Salon mẫu V6-4", 326925000, 398263000, 386960000], ["Vùng Quyền", "Salon mẫu V6-5", 376986000, 320764000, 451814000], ["Vùng Quyền", "Salon mẫu V6-6", 303274000, 383806000, 352768000], ["Vùng Quyền", "Salon mẫu V6-7", 321878000, 341639000, 339575000], ["Vùng Đức", "Salon mẫu V7-1", 429387000, 399376000, 347911000], ["Vùng Đức", "Salon mẫu V7-2", 480358000, 450766000, 459250000], ["Vùng Đức", "Salon mẫu V7-3", 412341000, 389623000, 435167000], ["Vùng Đức", "Salon mẫu V7-4", 428060000, 408207000, 471048000], ["Vùng Đức", "Salon mẫu V7-5", 448913000, 359506000, 480034000], ["Vùng Đức", "Salon mẫu V7-6", 455937000, 501032000, 460946000], ["Vùng Đức", "Salon mẫu V7-7", 485404000, 480389000, 458144000]], "mt": [["Vùng Quỳnh", 2553000000, 2458000000, 2366000000], ["Vùng Sang", 2361000000, 2695000000, 2471000000], ["Vùng Cường", 2354000000, 2502000000, 2358000000], ["Vùng Gấm", 2601000000, 2300000000, 2369000000], ["Vùng Quang", 2693000000, 2500000000, 2636000000], ["Vùng Quyền", 2325000000, 2416000000, 2415000000], ["Vùng Đức", 2617000000, 2430000000, 2490000000]], "kd": [["Vùng Quỳnh", "A", 100000, 250000], ["Vùng Sang", "A", 100000, 250000], ["Vùng Cường", "A", 100000, 250000], ["Vùng Gấm", "B", 150000, 300000], ["Vùng Quang", "B", 150000, 300000], ["Vùng Quyền", "C", 200000, 400000], ["Vùng Đức", "C", 200000, 400000]], "tpl2": {"ns": [["Vùng Quỳnh", "V1-01", "Nguyễn Văn A (ví dụ)", 50000, 80000, 140000], ["Vùng Quỳnh", "V1-02", "Trần Văn B (ví dụ)", 30000, 50000, 100000]], "dt": [["Vùng Quỳnh", "Salon ví dụ 1", 300000000, 320000000, 310000000], ["Vùng Quỳnh", "Salon ví dụ 2", 280000000, 290000000, 300000000]], "mt": [["Vùng Quỳnh", 600000000, 600000000, 600000000]], "kd": [["Vùng Quỳnh", "A", 100000, 250000]]}, "heads": {"NS_gop": ["Vùng", "Mã NV", "Họ tên", "Tiền góp Chặng 1 (02–08/11)", "Tiền góp Chặng 2 (09–15/11)", "Tiền góp Chặng 3 (16–22/11)"], "Doanh_thu_salon": ["Vùng", "Salon", "DT thực tế Chặng 1 (02–08/11)", "DT thực tế Chặng 2 (09–15/11)", "DT thực tế Chặng 3 (16–22/11)"], "Muc_tieu_vung": ["Vùng", "Mục tiêu DT vùng Chặng 1 (02–08/11)", "Mục tiêu DT vùng Chặng 2 (09–15/11)", "Mục tiêu DT vùng Chặng 3 (16–22/11)"], "Keo_thach_dau": ["Vùng", "Bảng", "Quỹ thách đấu chặng 2 (VNĐ)", "Quỹ thách đấu chặng 3 (VNĐ)"]}, "ch": ["Chặng 1 (02–08/11)", "Chặng 2 (09–15/11)", "Chặng 3 (16–22/11)"]};
+const DEMO = {"ns": [["Vùng Quỳnh", "V1-01", "Nhân sự mẫu V1-01", 30000, 80000, 50000], ["Vùng Quỳnh", "V1-02", "Nhân sự mẫu V1-02", 50000, 50000, 120000], ["Vùng Quỳnh", "V1-03", "Nhân sự mẫu V1-03", 0, 80000, 140000], ["Vùng Quỳnh", "V1-04", "Nhân sự mẫu V1-04", 20000, 30000, 140000], ["Vùng Quỳnh", "V1-05", "Nhân sự mẫu V1-05", 0, 80000, 100000], ["Vùng Quỳnh", "V1-06", "Nhân sự mẫu V1-06", 0, 30000, 100000], ["Vùng Quỳnh", "V1-07", "Nhân sự mẫu V1-07", 50000, 80000, 140000], ["Vùng Quỳnh", "V1-08", "Nhân sự mẫu V1-08", 30000, 80000, 50000], ["Vùng Quỳnh", "V1-09", "Nhân sự mẫu V1-09", 50000, 30000, 100000], ["Vùng Quỳnh", "V1-10", "Nhân sự mẫu V1-10", 50000, 60000, 140000], ["Vùng Quỳnh", "V1-11", "Nhân sự mẫu V1-11", 50000, 30000, 120000], ["Vùng Quỳnh", "V1-12", "Nhân sự mẫu V1-12", 50000, 30000, 140000], ["Vùng Sang", "V2-01", "Nhân sự mẫu V2-01", 30000, 80000, 120000], ["Vùng Sang", "V2-02", "Nhân sự mẫu V2-02", 50000, 60000, 100000], ["Vùng Sang", "V2-03", "Nhân sự mẫu V2-03", 20000, 50000, 140000], ["Vùng Sang", "V2-04", "Nhân sự mẫu V2-04", 30000, 80000, 100000], ["Vùng Sang", "V2-05", "Nhân sự mẫu V2-05", 20000, 80000, 120000], ["Vùng Sang", "V2-06", "Nhân sự mẫu V2-06", 50000, 80000, 120000], ["Vùng Sang", "V2-07", "Nhân sự mẫu V2-07", 50000, 80000, 140000], ["Vùng Sang", "V2-08", "Nhân sự mẫu V2-08", 30000, 80000, 120000], ["Vùng Sang", "V2-09", "Nhân sự mẫu V2-09", 30000, 80000, 100000], ["Vùng Sang", "V2-10", "Nhân sự mẫu V2-10", 20000, 60000, 140000], ["Vùng Sang", "V2-11", "Nhân sự mẫu V2-11", 30000, 30000, 100000], ["Vùng Cường", "V3-01", "Nhân sự mẫu V3-01", 50000, 80000, 50000], ["Vùng Cường", "V3-02", "Nhân sự mẫu V3-02", 20000, 80000, 50000], ["Vùng Cường", "V3-03", "Nhân sự mẫu V3-03", 50000, 50000, 120000], ["Vùng Cường", "V3-04", "Nhân sự mẫu V3-04", 30000, 80000, 50000], ["Vùng Cường", "V3-05", "Nhân sự mẫu V3-05", 30000, 60000, 50000], ["Vùng Cường", "V3-06", "Nhân sự mẫu V3-06", 50000, 80000, 50000], ["Vùng Cường", "V3-07", "Nhân sự mẫu V3-07", 30000, 80000, 140000], ["Vùng Cường", "V3-08", "Nhân sự mẫu V3-08", 50000, 50000, 50000], ["Vùng Cường", "V3-09", "Nhân sự mẫu V3-09", 20000, 60000, 140000], ["Vùng Cường", "V3-10", "Nhân sự mẫu V3-10", 50000, 30000, 100000], ["Vùng Cường", "V3-11", "Nhân sự mẫu V3-11", 20000, 80000, 50000], ["Vùng Gấm", "V4-01", "Nhân sự mẫu V4-01", 20000, 60000, 140000], ["Vùng Gấm", "V4-02", "Nhân sự mẫu V4-02", 20000, 60000, 50000], ["Vùng Gấm", "V4-03", "Nhân sự mẫu V4-03", 50000, 60000, 50000], ["Vùng Gấm", "V4-04", "Nhân sự mẫu V4-04", 50000, 60000, 50000], ["Vùng Gấm", "V4-05", "Nhân sự mẫu V4-05", 50000, 60000, 50000], ["Vùng Gấm", "V4-06", "Nhân sự mẫu V4-06", 50000, 80000, 140000], ["Vùng Gấm", "V4-07", "Nhân sự mẫu V4-07", 0, 80000, 50000], ["Vùng Gấm", "V4-08", "Nhân sự mẫu V4-08", 20000, 30000, 140000], ["Vùng Gấm", "V4-09", "Nhân sự mẫu V4-09", 50000, 80000, 100000], ["Vùng Quang", "V5-01", "Nhân sự mẫu V5-01", 50000, 50000, 50000], ["Vùng Quang", "V5-02", "Nhân sự mẫu V5-02", 50000, 80000, 50000], ["Vùng Quang", "V5-03", "Nhân sự mẫu V5-03", 0, 80000, 140000], ["Vùng Quang", "V5-04", "Nhân sự mẫu V5-04", 30000, 60000, 50000], ["Vùng Quang", "V5-05", "Nhân sự mẫu V5-05", 50000, 50000, 120000], ["Vùng Quang", "V5-06", "Nhân sự mẫu V5-06", 0, 30000, 140000], ["Vùng Quang", "V5-07", "Nhân sự mẫu V5-07", 50000, 50000, 140000], ["Vùng Quang", "V5-08", "Nhân sự mẫu V5-08", 50000, 60000, 120000], ["Vùng Quang", "V5-09", "Nhân sự mẫu V5-09", 50000, 30000, 50000], ["Vùng Quang", "V5-10", "Nhân sự mẫu V5-10", 50000, 80000, 100000], ["Vùng Quang", "V5-11", "Nhân sự mẫu V5-11", 50000, 30000, 120000], ["Vùng Quang", "V5-12", "Nhân sự mẫu V5-12", 20000, 80000, 120000], ["Vùng Quyền", "V6-01", "Nhân sự mẫu V6-01", 30000, 80000, 50000], ["Vùng Quyền", "V6-02", "Nhân sự mẫu V6-02", 20000, 30000, 140000], ["Vùng Quyền", "V6-03", "Nhân sự mẫu V6-03", 0, 60000, 140000], ["Vùng Quyền", "V6-04", "Nhân sự mẫu V6-04", 50000, 30000, 140000], ["Vùng Quyền", "V6-05", "Nhân sự mẫu V6-05", 20000, 60000, 100000], ["Vùng Quyền", "V6-06", "Nhân sự mẫu V6-06", 30000, 30000, 120000], ["Vùng Quyền", "V6-07", "Nhân sự mẫu V6-07", 20000, 30000, 100000], ["Vùng Quyền", "V6-08", "Nhân sự mẫu V6-08", 30000, 80000, 100000], ["Vùng Đức", "V7-01", "Nhân sự mẫu V7-01", 50000, 80000, 140000], ["Vùng Đức", "V7-02", "Nhân sự mẫu V7-02", 20000, 80000, 140000], ["Vùng Đức", "V7-03", "Nhân sự mẫu V7-03", 30000, 30000, 140000], ["Vùng Đức", "V7-04", "Nhân sự mẫu V7-04", 50000, 50000, 100000], ["Vùng Đức", "V7-05", "Nhân sự mẫu V7-05", 20000, 30000, 50000], ["Vùng Đức", "V7-06", "Nhân sự mẫu V7-06", 30000, 80000, 140000], ["Vùng Đức", "V7-07", "Nhân sự mẫu V7-07", 20000, 80000, 100000], ["Vùng Đức", "V7-08", "Nhân sự mẫu V7-08", 0, 50000, 140000], ["Vùng Đức", "V7-09", "Nhân sự mẫu V7-09", 0, 30000, 140000], ["Vùng Đức", "V7-10", "Nhân sự mẫu V7-10", 20000, 80000, 50000], ["Vùng Đức", "V7-11", "Nhân sự mẫu V7-11", 0, 80000, 120000]], "dt": [["Vùng Quỳnh", "Salon mẫu V1-1", 311955000, 266604000, 296117000], ["Vùng Quỳnh", "Salon mẫu V1-2", 317217000, 304239000, 304993000], ["Vùng Quỳnh", "Salon mẫu V1-3", 248302000, 254570000, 260674000], ["Vùng Quỳnh", "Salon mẫu V1-4", 229372000, 279218000, 213943000], ["Vùng Quỳnh", "Salon mẫu V1-5", 247331000, 241892000, 303835000], ["Vùng Quỳnh", "Salon mẫu V1-6", 255202000, 292676000, 304618000], ["Vùng Quỳnh", "Salon mẫu V1-7", 305371000, 278041000, 255940000], ["Vùng Sang", "Salon mẫu V2-1", 280321000, 349269000, 321694000], ["Vùng Sang", "Salon mẫu V2-2", 282432000, 343384000, 272695000], ["Vùng Sang", "Salon mẫu V2-3", 319488000, 276994000, 373172000], ["Vùng Sang", "Salon mẫu V2-4", 311466000, 335238000, 323069000], ["Vùng Sang", "Salon mẫu V2-5", 298175000, 337412000, 351447000], ["Vùng Sang", "Salon mẫu V2-6", 308821000, 306545000, 298130000], ["Vùng Sang", "Salon mẫu V2-7", 276977000, 314959000, 258983000], ["Vùng Cường", "Salon mẫu V3-1", 261371000, 395388000, 315142000], ["Vùng Cường", "Salon mẫu V3-2", 325130000, 326555000, 340893000], ["Vùng Cường", "Salon mẫu V3-3", 282025000, 348496000, 257409000], ["Vùng Cường", "Salon mẫu V3-4", 347881000, 301462000, 254912000], ["Vùng Cường", "Salon mẫu V3-5", 321740000, 323510000, 350967000], ["Vùng Cường", "Salon mẫu V3-6", 260584000, 354680000, 278826000], ["Vùng Cường", "Salon mẫu V3-7", 343409000, 301789000, 300469000], ["Vùng Gấm", "Salon mẫu V4-1", 321503000, 368564000, 362481000], ["Vùng Gấm", "Salon mẫu V4-2", 399020000, 375367000, 286531000], ["Vùng Gấm", "Salon mẫu V4-3", 343189000, 356045000, 320021000], ["Vùng Gấm", "Salon mẫu V4-4", 388483000, 326070000, 300616000], ["Vùng Gấm", "Salon mẫu V4-5", 315371000, 296830000, 280524000], ["Vùng Gấm", "Salon mẫu V4-6", 332064000, 279945000, 338536000], ["Vùng Gấm", "Salon mẫu V4-7", 371321000, 274179000, 409221000], ["Vùng Quang", "Salon mẫu V5-1", 354572000, 293935000, 424368000], ["Vùng Quang", "Salon mẫu V5-2", 437903000, 388189000, 400277000], ["Vùng Quang", "Salon mẫu V5-3", 463976000, 311893000, 433202000], ["Vùng Quang", "Salon mẫu V5-4", 482698000, 363786000, 400439000], ["Vùng Quang", "Salon mẫu V5-5", 385919000, 416644000, 341415000], ["Vùng Quang", "Salon mẫu V5-6", 363134000, 393040000, 317534000], ["Vùng Quang", "Salon mẫu V5-7", 366378000, 382513000, 450565000], ["Vùng Quyền", "Salon mẫu V6-1", 402539000, 419330000, 382190000], ["Vùng Quyền", "Salon mẫu V6-2", 361401000, 444331000, 399506000], ["Vùng Quyền", "Salon mẫu V6-3", 371498000, 397787000, 416136000], ["Vùng Quyền", "Salon mẫu V6-4", 326925000, 398263000, 386960000], ["Vùng Quyền", "Salon mẫu V6-5", 376986000, 320764000, 451814000], ["Vùng Quyền", "Salon mẫu V6-6", 303274000, 383806000, 352768000], ["Vùng Quyền", "Salon mẫu V6-7", 321878000, 341639000, 339575000], ["Vùng Đức", "Salon mẫu V7-1", 429387000, 399376000, 347911000], ["Vùng Đức", "Salon mẫu V7-2", 480358000, 450766000, 459250000], ["Vùng Đức", "Salon mẫu V7-3", 412341000, 389623000, 435167000], ["Vùng Đức", "Salon mẫu V7-4", 428060000, 408207000, 471048000], ["Vùng Đức", "Salon mẫu V7-5", 448913000, 359506000, 480034000], ["Vùng Đức", "Salon mẫu V7-6", 455937000, 501032000, 460946000], ["Vùng Đức", "Salon mẫu V7-7", 485404000, 480389000, 458144000]], "mt": [["Vùng Quỳnh", 2553000000, 2458000000, 2366000000], ["Vùng Sang", 2361000000, 2695000000, 2471000000], ["Vùng Cường", 2354000000, 2502000000, 2358000000], ["Vùng Gấm", 2601000000, 2300000000, 2369000000], ["Vùng Quang", 2693000000, 2500000000, 2636000000], ["Vùng Quyền", 2325000000, 2416000000, 2415000000], ["Vùng Đức", 2617000000, 2430000000, 2490000000]], "kd": [["Vùng Quỳnh", "A", 100000, 250000], ["Vùng Sang", "A", 100000, 250000], ["Vùng Cường", "A", 100000, 250000], ["Vùng Gấm", "B", 150000, 300000], ["Vùng Quang", "B", 150000, 300000], ["Vùng Quyền", "C", 200000, 400000], ["Vùng Đức", "C", 200000, 400000]], "tpl2": {"ns": [["Vùng Quỳnh", "V1-01", "Nguyễn Văn A (ví dụ)", 50000, 80000, 140000, 1], ["Vùng Quỳnh", "V1-02", "Trần Văn B (ví dụ)", 30000, 50000, 100000, 1]], "dt": [["Vùng Quỳnh", "Salon ví dụ 1", 300000000, 320000000, 310000000], ["Vùng Quỳnh", "Salon ví dụ 2", 280000000, 290000000, 300000000]], "mt": [["Vùng Quỳnh", 600000000, 600000000, 600000000]], "kd": [["Vùng Quỳnh", "A", 100000, 250000]], "cfg": [["Du_lieu_den_ngay", ""]]}, "heads": {"NS_gop": ["Vùng", "Mã NV", "Họ tên", "Tiền góp Chặng 1 (07–13/12)", "Tiền góp Chặng 2 (14–20/12)", "Tiền góp Chặng 3 (21–27/12)", "Số người (để trống = 1)"], "Doanh_thu_salon": ["Vùng", "Salon", "DT thực tế Chặng 1 (07–13/12)", "DT thực tế Chặng 2 (14–20/12)", "DT thực tế Chặng 3 (21–27/12)"], "Muc_tieu_vung": ["Vùng", "Mục tiêu DT vùng Chặng 1 (07–13/12)", "Mục tiêu DT vùng Chặng 2 (14–20/12)", "Mục tiêu DT vùng Chặng 3 (21–27/12)"], "Keo_thach_dau": ["Vùng", "Bảng", "Quỹ thách đấu chặng 2 (VNĐ)", "Quỹ thách đấu chặng 3 (VNĐ)"], "Cau_hinh": ["Thông số", "Giá trị"]}, "ch": ["Chặng 1 (07–13/12)", "Chặng 2 (14–20/12)", "Chặng 3 (21–27/12)"], "cfg": [["Du_lieu_den_ngay", ""]], "t12": {"ns": [["Vùng Quỳnh", "—", "Tạm tính: 80 nhân sự góp mức tối đa", 50000, 80000, 140000, 80], ["Vùng Sang", "—", "Tạm tính: 158 nhân sự góp mức tối đa", 50000, 80000, 140000, 158], ["Vùng Cường", "—", "Tạm tính: 116 nhân sự góp mức tối đa", 50000, 80000, 140000, 116], ["Vùng Gấm", "—", "Tạm tính: 107 nhân sự góp mức tối đa", 50000, 80000, 140000, 107], ["Vùng Quang", "—", "Tạm tính: 64 nhân sự góp mức tối đa", 50000, 80000, 140000, 64], ["Vùng Quyền", "—", "Tạm tính: 113 nhân sự góp mức tối đa", 50000, 80000, 140000, 113], ["Vùng Đức", "—", "Tạm tính: 132 nhân sự góp mức tối đa", 50000, 80000, 140000, 132]], "dt": [["Vùng Quỳnh", "346 KT", 8737572, null, null], ["Vùng Sang", "8 CVL", 16791928, null, null], ["Vùng Quang", "12 LDT", 11516190, null, null], ["Vùng Đức", "382 NT", 24924495, null, null], ["Vùng Sang", "575 AC", 10620239, null, null], ["Vùng Sang", "927 HG", 15129617, null, null], ["Vùng Cường", "103 TN", 23759338, null, null], ["Vùng Quyền", "25 TD", 15040210, null, null], ["Vùng Quang", "483 TN", 7241857, null, null], ["Vùng Sang", "708 LTT", 7204000, null, null], ["Vùng Quyền", "420 HTP", 14315000, null, null], ["Vùng Sang", "730 TL10", 12293286, null, null], ["Vùng Cường", "80 PL BD", 7494714, null, null], ["Vùng Quang", "1180 QT", 5875429, null, null], ["Vùng Cường", "29 HB", 7973214, null, null], ["Vùng Cường", "255 NAN", 7208000, null, null], ["Vùng Sang", "312 LVS", 17153643, null, null], ["Vùng Quyền", "113 THD AG", 2551000, null, null], ["Vùng Quỳnh", "363 LNQ TN", 6171429, null, null], ["Vùng Quang", "76 PVH", 5266143, null, null], ["Vùng Quyền", "236 DBT", 11788429, null, null], ["Vùng Gấm", "10 TP", 16341451, null, null], ["Vùng Quỳnh", "168 NVC", 19580571, null, null], ["Vùng Quyền", "237 NTT", 20099992, null, null], ["Vùng Đức", "109 TQH", 14922548, null, null], ["Vùng Sang", "99 TSN", 13406096, null, null], ["Vùng Gấm", "50BT4 NPC LD", 14503786, null, null], ["Vùng Quyền", "186 DTH", 13271821, null, null], ["Vùng Cường", "36 N1 BD", 3613000, null, null], ["Vùng Đức", "116 TK", 24655595, null, null], ["Vùng Sang", "190 HB", 7232928, null, null], ["Vùng Gấm", "264 LLQ", 11747429, null, null], ["Vùng Sang", "145 THT", 20231096, null, null], ["Vùng Đức", "90 NH", 7571310, null, null], ["Vùng Gấm", "202 DC", 9060571, null, null], ["Vùng Đức", "65 CD", 7526786, null, null], ["Vùng Quyền", "7 DTP LA", 3019000, null, null], ["Vùng Quỳnh", "39 HBT", 11307115, null, null], ["Vùng Quỳnh", "4 LQD BN", 2968667, null, null], ["Vùng Cường", "401/1 NDT", 6427214, null, null], ["Vùng Gấm", "148 TD", 5986667, null, null], ["Vùng Đức", "58 NVC NA", 3525000, null, null], ["Vùng Đức", "62 LH", 9020953, null, null], ["Vùng Đức", "290 QT TH", 4336786, null, null], ["Vùng Đức", "304 NT TH", 6456143, null, null], ["Vùng Đức", "80 TP TH", 5032000, null, null], ["Vùng Đức", "595 BT TH", 3466810, null, null], ["Vùng Đức", "68 LN NA", 2470143, null, null], ["Vùng Gấm", "11 PKT", 6704783, null, null], ["Vùng Gấm", "55A NVL", 5918715, null, null], ["Vùng Cường", "1371 PVT", 3921000, null, null], ["Vùng Cường", "1146 KVC", 8279143, null, null], ["Vùng Gấm", "173 TN", 12330333, null, null], ["Vùng Quang", "32 NAT", 4087614, null, null], ["Vùng Quỳnh", "362 NGT BN", 16405144, null, null]], "mt": [["Vùng Quỳnh", 765622583, 765622583, 765622583], ["Vùng Sang", 1513279113, 1513279113, 1513279113], ["Vùng Cường", 951093220, 951093220, 951093220], ["Vùng Gấm", 956560982, 956560982, 956560982], ["Vùng Quang", 495017293, 495017293, 495017293], ["Vùng Quyền", 1015862024, 1015862024, 1015862024], ["Vùng Đức", 1232768292, 1232768292, 1232768292]], "kd": [], "through": "2026-12-07", "cfg": [["Du_lieu_den_ngay", "2026-12-07"]], "note": "Tháng 12/2026: mục tiêu doanh thu là số thật (mục tiêu tháng ÷ 31 ngày × 7 ngày mỗi chặng); tiền góp tạm đặt ở mức tối đa cho toàn bộ nhân sự salon của vùng (số nhân sự theo Master_Salon); doanh thu thực tế đến hết 07/12."}};
 const TIERS = [ // [cận dưới %, hệ số, nhãn]
   [0,0.5,'<80%'],[80,0.6,'80–85%'],[85,0.7,'85–90%'],[90,0.8,'90–95%'],[95,0.9,'95–100%'],
   [100,1.0,'100–105%'],[105,1.15,'105–110%'],[110,1.3,'110–115%'],[115,1.45,'115–120%'],[120,1.5,'≥120%']
 ];
 const STAGES = [
-  {ten:'1. Khởi động',tg:'02 – 08/11/2026',han:'01/11/2026',cap:50000,keo:'Chưa có. Hết chặng bốc thăm chia bảng'},
-  {ten:'2. Tăng tốc', tg:'09 – 15/11/2026',han:'08/12/2026',cap:80000,keo:'Có'},
-  {ten:'3. Về đích',  tg:'16 – 22/11/2026',han:'15/11/2026',cap:140000,keo:'Có'}
+  {ten:'1. Khởi động',tg:'07 – 13/12/2026',han:'06/12/2026',cap:50000,keo:'Chưa có. Hết chặng bốc thăm chia bảng',a:'2026-12-07',b:'2026-12-13'},
+  {ten:'2. Tăng tốc', tg:'14 – 20/12/2026',han:'13/12/2026',cap:80000,keo:'Có',a:'2026-12-14',b:'2026-12-20'},
+  {ten:'3. Về đích',  tg:'21 – 27/12/2026',han:'20/12/2026',cap:140000,keo:'Có',a:'2026-12-21',b:'2026-12-27'}
 ];
+const PERIOD_TXT = '07 – 27/12/2026';
+let THROUGH = null; // dữ liệu doanh thu cập nhật đến ngày (ISO); null = đủ cả kỳ
+const D1 = 86400000;
+function stageProg(c, through){
+  const a = Date.parse(STAGES[c].a), b = Date.parse(STAGES[c].b), tot = (b-a)/D1+1;
+  const done = through==null ? tot : Math.max(0, Math.min(tot, (Date.parse(through)-a)/D1+1));
+  return {tot, done};
+}
+function toISO(v){
+  if (v==null || v==='') return null;
+  if (typeof v==='number') return new Date(Math.round((v-25569)*D1)).toISOString().slice(0,10);
+  const s = String(v).trim(); let m;
+  if ((m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  if ((m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(s))) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  return null;
+}
+const fmtDM = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7) : '';
 const HEADS = DEMO.heads, CH = DEMO.ch, NC = CH.length;
 const SHORT = ['Chặng 1','Chặng 2','Chặng 3'];
 const CAP = STAGES.map(s=>s.cap), CAP_ALL = CAP.reduce((a,b)=>a+b,0);
@@ -656,21 +676,22 @@ function num(v){
 
 function makeWb(data){
   const wb = XLSX.utils.book_new();
-  const names = ['NS_gop','Doanh_thu_salon','Muc_tieu_vung','Keo_thach_dau'];
-  const rows = [data.ns, data.dt, data.mt, data.kd];
+  const names = ['NS_gop','Doanh_thu_salon','Muc_tieu_vung','Keo_thach_dau','Cau_hinh'];
+  const rows = [data.ns, data.dt, data.mt, data.kd, data.cfg||[['Du_lieu_den_ngay','']]];
   names.forEach((n,i)=>{
     const ws = XLSX.utils.aoa_to_sheet([HEADS[n], ...rows[i]]);
     ws['!cols'] = HEADS[n].map((_,k)=>({wch:k===0?14:30}));
     XLSX.utils.book_append_sheet(wb, ws, n);
   });
   const g = [['HƯỚNG DẪN ĐIỀN FILE'],
-    ['Kỳ tính: 02/11 – 22/11, chia 3 chặng, mỗi chặng 1 tuần (02–08/11, 09–15/11, 16–22/11).'],
-    ['1. Sheet NS_gop: mỗi dòng 1 nhân sự (Vùng, Mã NV, Họ tên, tiền góp từng chặng). Mức góp tối đa/người: chặng 1 = 50.000đ, chặng 2 = 80.000đ, chặng 3 = 140.000đ (cả kỳ tối đa 270.000đ); không góp thì để 0.'],
+    ['Kỳ tính: 07/12 – 27/12/2026, chia 3 chặng, mỗi chặng 1 tuần (07–13/12, 14–20/12, 21–27/12).'],
+    ['1. Sheet NS_gop: mỗi dòng 1 nhân sự (Vùng, Mã NV, Họ tên, tiền góp từng chặng). Mức góp tối đa/người: chặng 1 = 50.000đ, chặng 2 = 80.000đ, chặng 3 = 140.000đ (cả kỳ tối đa 270.000đ); không góp thì để 0. Cột cuối "Số người" (để trống = 1): dùng khi 1 dòng đại diện nhiều người cùng mức góp, tiền góp ở các cột là mức của MỖI người.'],
     ['2. Sheet Doanh_thu_salon: mỗi dòng 1 salon, doanh thu thực tế của từng chặng (3 cột).'],
     ['3. Sheet Muc_tieu_vung: mỗi vùng 1 dòng, mục tiêu doanh thu vùng của từng chặng (3 cột).'],
     ['4. Sheet Keo_thach_dau (không bắt buộc): sau khi bốc thăm chia bảng, mỗi vùng 1 dòng (Vùng, Bảng, Quỹ thách đấu đưa vào ở chặng 2, chặng 3). Mức đưa vào tối đa 50% công ty thưởng của chặng, không lấy từ tiền nhân sự góp.'],
     ['5. Tên Vùng phải viết giống nhau ở các sheet. Số tiền nhập dạng số, đơn vị VNĐ.'],
-    ['6. Giữ nguyên tên sheet, thứ tự cột và dòng tiêu đề.'],
+    ['6. Sheet Cau_hinh (không bắt buộc): ô Du_lieu_den_ngay = ngày cuối cùng đã có doanh thu (vd 2026-12-07). Chặng đang diễn ra được so với kế hoạch lũy kế đến ngày đó (hệ số tạm tính); chặng chưa có doanh thu hiện "Chưa bắt đầu". Để trống = dữ liệu đủ cả chặng.'],
+    ['7. Giữ nguyên tên sheet, thứ tự cột và dòng tiêu đề.'],
     ['Cách tính: mỗi chặng tính % DT thực tế / mục tiêu vùng → hệ số. Công ty thưởng = Σ (tiền góp chặng × hệ số chặng). Quỹ party vùng = nhân sự góp + công ty thưởng − quỹ thách đấu đưa vào + quỹ thách đấu nhận được.']];
   const wg = XLSX.utils.aoa_to_sheet(g); wg['!cols']=[{wch:120}];
   XLSX.utils.book_append_sheet(wb, wg, 'Huong_dan');
@@ -678,6 +699,8 @@ function makeWb(data){
 }
 $('btnTpl').onclick = () => XLSX.writeFile(makeWb(DEMO.tpl2), 'quy-party-vung-MAU.xlsx');
 $('btnDemoFile').onclick = () => XLSX.writeFile(makeWb(DEMO), 'quy-party-vung-DEMO.xlsx');
+function runT12(){ const T = DEMO.t12; compute(T.ns, T.dt, T.mt, T.kd, {through:T.through, note:T.note}); }
+$('btnT12').onclick = runT12;
 $('btnDemoLoad').onclick = () => {
   compute(DEMO.ns, DEMO.dt, DEMO.mt, DEMO.kd);
   $('msgs').insertAdjacentHTML('afterbegin','<div class="msg w">Số liệu demo ngẫu nhiên — không phải số thực của các vùng.</div>');
@@ -698,7 +721,9 @@ $('file').onchange = e => {
   rd.onload = ev => {
     try{
       const wb = XLSX.read(ev.target.result,{type:'array'});
-      compute(readRows(findSheet(wb,'NS_gop',0)), readRows(findSheet(wb,'Doanh_thu_salon',1)), readRows(findSheet(wb,'Muc_tieu_vung',2)), readRows(findSheet(wb,'Keo_thach_dau')));
+      const cfg = readRows(findSheet(wb,'Cau_hinh'));
+      const row = cfg.find(r=>norm(r[0]).replace(/[ _]/g,'')==='dulieudengay');
+      compute(readRows(findSheet(wb,'NS_gop',0)), readRows(findSheet(wb,'Doanh_thu_salon',1)), readRows(findSheet(wb,'Muc_tieu_vung',2)), readRows(findSheet(wb,'Keo_thach_dau')), {through: row ? toISO(row[1]) : null});
     }catch(err){ showMsgs([['e','Không đọc được file: '+err.message]]); }
   };
   rd.readAsArrayBuffer(f);
@@ -707,26 +732,28 @@ function showMsgs(list){
   $('msgs').innerHTML = list.map(([t,m])=>`<div class="msg ${t}">${m}</div>`).join('');
 }
 
-function compute(ns, dt, mt, kdRows){
+function compute(ns, dt, mt, kdRows, opts){
+  opts = opts || {}; THROUGH = opts.through || null;
   const msgs = [];
   const V = new Map();
   const get = raw => {
     const name = String(raw).trim(); const k = norm(name);
     if (!k) return null;
-    if (!V.has(k)) V.set(k,{name,people:[],rev:Array(NC).fill(0),salons:0,target:Array(NC).fill(null)});
+    if (!V.has(k)) V.set(k,{name,people:[],rev:Array(NC).fill(0),revN:Array(NC).fill(0),salons:0,target:Array(NC).fill(null)});
     return V.get(k);
   };
   let bad = 0; const over = [];
   ns.forEach(r=>{
     const v = get(r[0]); if (!v){ bad++; return; }
-    const g = [0,1,2].map(c=>{ const a = num(r[3+c]); return isNaN(a)?0:a; });
-    g.forEach((a,c)=>{ if (a>CAP[c]) over.push(`${esc(v.name)} – ${esc(String(r[1]).trim()||String(r[2]).trim())} (${SHORT[c]}: ${fmt(a)}đ)`); });
-    v.people.push({ma:String(r[1]).trim(),ten:String(r[2]).trim(),g});
+    const u = [0,1,2].map(c=>{ const a = num(r[3+c]); return isNaN(a)?0:a; });
+    const cn = num(r[6]); const cnt = (!isNaN(cn) && cn>=1) ? Math.round(cn) : 1;
+    u.forEach((a,c)=>{ if (a>CAP[c]) over.push(`${esc(v.name)} – ${esc(String(r[1]).trim()||String(r[2]).trim())} (${SHORT[c]}: ${fmt(a)}đ)`); });
+    v.people.push({ma:String(r[1]).trim(),ten:String(r[2]).trim(),cnt,g:u.map(a=>a*cnt)});
   });
   dt.forEach(r=>{
     const v = get(r[0]); if (!v){ bad++; return; }
     let any = false;
-    for (let c=0;c<NC;c++){ const a = num(r[2+c]); if (!isNaN(a)){ v.rev[c]+=a; any=true; } }
+    for (let c=0;c<NC;c++){ const a = num(r[2+c]); if (!isNaN(a)){ v.rev[c]+=a; v.revN[c]++; any=true; } }
     if (any) v.salons++; else bad++;
   });
   mt.forEach(r=>{
@@ -742,21 +769,33 @@ function compute(ns, dt, mt, kdRows){
     const gop = gopC.reduce((a,b)=>a+b,0);
     const ch = [];
     for (let c=0;c<NC;c++){
-      const ok = v.target[c]>0 && v.salons>0;
-      const pct = ok ? v.rev[c]/v.target[c] : null;
+      const prog = stageProg(c, THROUGH);
+      if (v.revN[c]===0 || prog.done<=0){   // chặng chưa có doanh thu
+        ch.push({gop:gopC[c],rev:0,target:v.target[c],pct:null,hs:0,has:false,pending:true,tier:'—',thuong:0});
+        continue;
+      }
+      const partial = prog.done<prog.tot;
+      const tgt = v.target[c]==null ? null : v.target[c]*prog.done/prog.tot;   // kế hoạch lũy kế đến ngày dữ liệu
+      const ok = tgt>0;
+      const pct = ok ? v.rev[c]/tgt : null;
       const t = ok ? heso(pct) : null;
       const hs = t?t[1]:0;
-      ch.push({gop:gopC[c],rev:v.rev[c],target:v.target[c],pct,hs,has:!!t,tier:t?t[2]:'—',thuong:gopC[c]*hs});
-      if (!ok && gopC[c]>0) msgs.push(['e',`<b>${esc(v.name)}</b> – ${SHORT[c]}: thiếu mục tiêu hoặc doanh thu → hệ số chặng này = 0.`]);
+      ch.push({gop:gopC[c],rev:v.rev[c],target:v.target[c],tgtBasis:tgt,partial,doneDays:prog.done,totDays:prog.tot,pct,hs,has:!!t,tier:t?t[2]:'—',thuong:gopC[c]*hs});
+      if (!ok && gopC[c]>0) msgs.push(['e',`<b>${esc(v.name)}</b> – ${SHORT[c]}: thiếu mục tiêu → hệ số chặng này = 0.`]);
     }
     if (!v.people.length && ch.some(x=>x.has)) msgs.push(['w',`<b>${esc(v.name)}</b>: có doanh thu/mục tiêu nhưng không có nhân sự góp.`]);
     const thuong = Math.round(ch.reduce((s,x)=>s+x.thuong,0));
-    res.push({name:v.name,people:v.people,n:v.people.length,gop,gopC,salons:v.salons,ch,
-      hsAvg:gop>0?thuong/gop:0,rev:ch.reduce((s,x)=>s+x.rev,0),thuong,kd:0,dua:0,nhan:0,quy:gop+thuong});
+    res.push({name:v.name,people:v.people,n:v.people.reduce((s,p)=>s+p.cnt,0),gop,gopC,salons:v.salons,ch,
+      hsAvg:(gop-ch.reduce((s,x,c)=>s+(x.pending?gopC[c]:0),0))>0?thuong/(gop-ch.reduce((s,x,c)=>s+(x.pending?gopC[c]:0),0)):0,rev:ch.reduce((s,x)=>s+x.rev,0),thuong,kd:0,dua:0,nhan:0,quy:gop+thuong});
   }
   const KD = challenge(res, kdRows||[], msgs);
   if (!res.length){ showMsgs([['e','File không có dữ liệu hợp lệ.'],...msgs]); $('out').style.display='none'; return; }
   msgs.unshift(['i',`Đã đọc ${res.length} vùng · ${res.reduce((s,r)=>s+r.n,0)} nhân sự · ${res.reduce((s,r)=>s+r.salons,0)} salon.`]);
+  if (THROUGH){
+    const st = STAGES.map((s,c)=>{ const p = stageProg(c,THROUGH); return `${SHORT[c]}: ${p.done<=0?'chưa bắt đầu':p.done<p.tot?`đang diễn ra, dữ liệu đến hết ${fmtDM(THROUGH)} (${p.done}/${p.tot} ngày) – hệ số tạm tính theo kế hoạch lũy kế`:'đã đủ dữ liệu'}`; });
+    msgs.splice(1,0,['i',st.join(' · ')]);
+  }
+  if (opts.note) msgs.splice(1,0,['w',opts.note]);
   showMsgs(msgs);
   LAST = res; LASTKD = KD;
   render(res);
@@ -846,26 +885,31 @@ function rocketSVG(pct, id){
   </svg>`;
 }
 function partyGIF(amount){
-  const t = fmt(amount);
-  return `<div class="party" role="img" aria-label="Quỹ party ${t} đồng"><div class="party-amt"><small>Quỹ party</small><b>${t}đ</b></div><div class="party-pic"><img class="party-gif" src="party2.gif" alt=""></div></div>`;
+  const t = amount==null ? '—' : fmt(amount)+'đ';
+  return `<div class="party" role="img" aria-label="Quỹ party ${t}"><div class="party-amt"><small>${amount==null?'Chưa bắt đầu':'Quỹ party'}</small><b>${t}</b></div><div class="party-pic"><img class="party-gif" src="party2.gif" alt=""></div></div>`;
 }
 function stageData(c){
   return LAST.map(r=>{
-    let gop,pct,hs,thuong,net=0,bang='',hang=null;
+    let gop,pct,hs,thuong,net=0,bang='',hang=null,pending=false,partial=false;
     if (c>=0){
-      const x = r.ch[c]; gop = r.gopC[c]; pct = x.has?x.pct:null; hs = x.has?x.hs:null; thuong = x.thuong;
+      const x = r.ch[c]; gop = r.gopC[c]; pct = x.has?x.pct:null; hs = x.has?x.hs:null; thuong = x.pending?null:x.thuong; pending = !!x.pending; partial = !!x.partial;
       const k = LASTKD.find(k=>k.chang===c && k.r===r); if (k){ net = k.nhan-k.dua; bang = k.bang; hang = k.hang; }
     } else {
-      gop = r.gop; const tg = r.ch.reduce((s,x)=>s+(x.target||0),0);
-      pct = tg>0 ? r.rev/tg : null; hs = r.hsAvg; thuong = r.thuong; net = r.kd;
+      gop = r.gop; const tg = r.ch.reduce((s,x)=>s+(x.pending?0:(x.tgtBasis ?? x.target ?? 0)),0);
+      pct = tg>0 ? r.rev/tg : null; hs = r.hsAvg; thuong = r.thuong; net = r.kd; partial = r.ch.some(x=>x.partial||x.pending);
     }
-    return {r,gop,pct,hs,thuong,net,bang,hang,total:gop+thuong+net};
+    return {r,gop,pct,hs,thuong,net,bang,hang,pending,partial,total:pending?null:gop+thuong+net};
   });
+}
+function stageTag(i){
+  if (!THROUGH) return '';
+  const p = stageProg(i,THROUGH);
+  return p.done<=0 ? ' · chưa bắt đầu' : p.done<p.tot ? ' · đang diễn ra' : '';
 }
 function renderStageView(){
   const c = STAGE_SEL, N = LAST.length, data = stageData(c);
-  $('stageTabs').innerHTML = STAGES.map((s,i)=>`<button type="button" class="tab stage-${i}${i===c?' on':''}" data-c="${i}">${esc(s.ten)}<small>${esc(s.tg)}</small></button>`).join('')
-    + `<button type="button" class="tab stage-all${c<0?' on':''}" data-c="-1">Cả kỳ<small>02 – 22/11/2026</small></button>`;
+  $('stageTabs').innerHTML = STAGES.map((s,i)=>`<button type="button" class="tab stage-${i}${i===c?' on':''}" data-c="${i}">${esc(s.ten)}<small>${esc(s.tg)}${stageTag(i)}</small></button>`).join('')
+    + `<button type="button" class="tab stage-all${c<0?' on':''}" data-c="-1">Cả kỳ<small>${PERIOD_TXT}</small></button>`;
   const box = $('stageCols');
   box.className = 'cols ' + (c>=0 ? 'stage-'+c : 'stage-all');
   box.style.setProperty('--n', N);
@@ -879,9 +923,9 @@ function renderStageView(){
       <div class="blk"><div class="cap">Tiền nhân sự góp</div>${pigSVG(d.level,id+'p')}<div class="val">${fmt(d.gop)}đ</div></div>
       <div class="blk"><div class="cap">% tỉ lệ mục tiêu doanh thu</div>
         <div class="rocket-row">${rocketSVG(d.pct,id+'r')}
-          <div class="side"><b class="pctv">${d.pct==null?'—':fmtPct(d.pct)}</b>
-            <span class="hsv">${c>=0?'Hệ số':'Hệ số bình quân'}<br><b>×${d.hs==null?'—':fmtHs(Math.round(d.hs*1000)/1000)}</b></span>
-            <span class="moneyv">Công ty thưởng<br><b>${fmt(d.thuong)}đ</b></span></div></div></div>
+          <div class="side"><b class="pctv">${d.pending?'Chưa bắt đầu':d.pct==null?'—':fmtPct(d.pct)}</b>${d.partial&&!d.pending?`<small class="tam">tạm tính${THROUGH?' đến '+fmtDM(THROUGH):''}</small>`:''}
+            <span class="hsv">${c>=0?'Hệ số':'Hệ số bình quân'}<br><b>${d.hs==null?'—':'×'+fmtHs(Math.round(d.hs*1000)/1000)}</b></span>
+            <span class="moneyv">Công ty thưởng<br><b>${d.thuong==null?'—':fmt(d.thuong)+'đ'}</b></span></div></div></div>
       <div class="blk">${partyGIF(d.total)}${chip}</div>
     </article>`;
   }).join('');
@@ -903,7 +947,7 @@ function render(res){
   ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div></div>`).join('');
 
   const cls = h => h==null?'':h<0.8?'p-lo':h<1?'p-mid':'p-hi';
-  const cell = x => x.has ? `${fmtPct(x.pct)} <span class="pill ${cls(x.hs)}">${fmtHs(x.hs)}</span>` : '—';
+  const cell = x => x.pending ? '<small>Chưa bắt đầu</small>' : x.has ? `${fmtPct(x.pct)} <span class="pill ${cls(x.hs)}">${fmtHs(x.hs)}</span>${x.partial?' <small>tạm tính</small>':''}` : '—';
   $('tbl').innerHTML = `<thead><tr><th>Vùng</th><th>① Tiền nhân sự góp</th>`+
     SHORT.map(s=>`<th>② ${s}<br><small>% tỉ lệ mục tiêu · hệ số</small></th>`).join('')+
     `<th>② Hệ số bình quân</th><th>③ Công ty thưởng</th><th>Thách đấu<br><small>nhận − đưa vào</small></th><th>④ Quỹ party vùng</th></tr></thead><tbody>`+
@@ -915,7 +959,7 @@ function render(res){
   LASTKD.map(x=>`<tr><td><span class="stage-tag stage-${x.chang}">${SHORT[x.chang]}</span></td><td class="t-left">${esc(x.bang)}</td><td class="t-left">${esc(x.r.name)}</td><td>${fmtPct(x.pct)}</td><td><span class="rank rank-${x.hang}">${x.hang}</span></td><td>${fmt(x.dua)}</td><td>${fmt(x.quy)}</td><td>${fmt(x.nhan)}</td><td>${(x.nhan-x.dua>0?'+':'')+fmt(x.nhan-x.dua)}</td></tr>`).join('')+`</tbody>`;
 
   $('tblDt').innerHTML = `<thead><tr><th>Vùng</th>`+CH.map(c=>`<th>Mục tiêu<br><small>${c}</small></th><th>DT thực tế<br><small>${c}</small></th>`).join('')+`</tr></thead><tbody>`+
-  res.map(r=>`<tr><td>${esc(r.name)}</td>${r.ch.map(x=>`<td>${x.target!=null?fmt(x.target):'—'}</td><td>${fmt(x.rev)}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+  res.map(r=>`<tr><td>${esc(r.name)}</td>${r.ch.map(x=>`<td>${x.target!=null?fmt(x.target):'—'}${x.partial?`<br><small>lũy kế ${fmt(x.tgtBasis)}</small>`:''}</td><td>${x.pending?'—':fmt(x.rev)}</td>`).join('')}</tr>`).join('')+`</tbody>`;
 
   $('selV').innerHTML = `<option value="*">Tất cả vùng</option>`+res.map((r,i)=>`<option value="${i}">${esc(r.name)}</option>`).join('');
   renderNs();
@@ -928,8 +972,8 @@ function renderNs(){
   LAST.forEach((r,i)=>{ if (sel==='*'||+sel===i) r.people.forEach(p=>{
     const th = Math.round(p.g.reduce((s,a,c)=>s+a*r.ch[c].hs,0));
     list.push({v:r.name,th,...p}); }); });
-  $('tblNs').innerHTML = `<thead><tr><th>Vùng</th><th class="t-left">Mã NV</th><th class="t-left">Họ tên</th>`+SHORT.map(s=>`<th>Góp ${s}</th>`).join('')+`<th>Tổng góp</th><th>Công ty thưởng</th><th>Tổng</th></tr></thead><tbody>`+
-  list.map(p=>{const g=p.g.reduce((a,b)=>a+b,0);return `<tr><td>${esc(p.v)}</td><td class="t-left">${esc(p.ma)}</td><td class="t-left">${esc(p.ten)}</td>${p.g.map(a=>`<td>${fmt(a)}</td>`).join('')}<td>${fmt(g)}</td><td>${fmt(p.th)}</td><td>${fmt(g+p.th)}</td></tr>`}).join('')+`</tbody>`;
+  $('tblNs').innerHTML = `<thead><tr><th>Vùng</th><th class="t-left">Mã NV</th><th class="t-left">Họ tên</th><th>Số người</th>`+SHORT.map(s=>`<th>Góp ${s}</th>`).join('')+`<th>Tổng góp</th><th>Công ty thưởng</th><th>Tổng</th></tr></thead><tbody>`+
+  list.map(p=>{const g=p.g.reduce((a,b)=>a+b,0);return `<tr><td>${esc(p.v)}</td><td class="t-left">${esc(p.ma)}</td><td class="t-left">${esc(p.ten)}</td><td>${p.cnt}</td>${p.g.map(a=>`<td>${fmt(a)}</td>`).join('')}<td>${fmt(g)}</td><td>${fmt(p.th)}</td><td>${fmt(g+p.th)}</td></tr>`}).join('')+`</tbody>`;
 }
 $('selV').onchange = renderNs;
 
@@ -960,6 +1004,7 @@ $('btnExport').onclick = () => {
   XLSX.utils.book_append_sheet(wb,w2,'Chi_tiet_nhan_su');
   XLSX.writeFile(wb,'quy-party-vung-ket-qua.xlsx');
 };
+runT12();
 </script>
 </body>
 </html>
