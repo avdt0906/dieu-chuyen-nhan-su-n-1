@@ -707,12 +707,13 @@ function compute(ns, dt, mt, kdRows, opts){
         continue;
       }
       const partial = prog.done<prog.tot;
-      const tgt = v.target[c]==null ? null : v.target[c]*prog.done/prog.tot;   // kế hoạch lũy kế đến ngày dữ liệu
+      const revReal = v.rev[c], revRun = revReal*prog.tot/prog.done;   // runrate chặng = doanh thu các ngày đã có × tổng ngày / số ngày đã có
+      const tgt = v.target[c];
       const ok = tgt>0;
-      const pct = ok ? v.rev[c]/tgt : null;
+      const pct = ok ? revRun/tgt : null;
       const t = ok ? heso(pct) : null;
       const hs = t?t[1]:0;
-      ch.push({gop:gopC[c],rev:v.rev[c],target:v.target[c],tgtBasis:tgt,partial,doneDays:prog.done,totDays:prog.tot,pct,hs,has:!!t,tier:t?t[2]:'—',thuong:gopC[c]*hs});
+      ch.push({gop:gopC[c],rev:revRun,revReal,target:v.target[c],partial,doneDays:prog.done,totDays:prog.tot,pct,hs,has:!!t,tier:t?t[2]:'—',thuong:gopC[c]*hs});
       if (!ok && gopC[c]>0) msgs.push(['e',`<b>${esc(v.name)}</b> – ${SHORT[c]}: thiếu mục tiêu → hệ số chặng này = 0.`]);
     }
     if (!v.people.length && ch.some(x=>x.has)) msgs.push(['w',`<b>${esc(v.name)}</b>: có doanh thu/mục tiêu nhưng không có nhân sự góp.`]);
@@ -724,7 +725,7 @@ function compute(ns, dt, mt, kdRows, opts){
   if (!res.length){ showMsgs([['e','File không có dữ liệu hợp lệ.'],...msgs]); $('out').style.display='none'; return; }
   msgs.unshift(['i',`Đã đọc ${res.length} vùng · ${res.reduce((s,r)=>s+r.n,0)} nhân sự · ${res.reduce((s,r)=>s+r.salons,0)} salon.`]);
   if (THROUGH){
-    const st = STAGES.map((s,c)=>{ const p = stageProg(c,THROUGH); return `${SHORT[c]}: ${p.done<=0?'chưa bắt đầu':p.done<p.tot?`đang diễn ra, dữ liệu đến hết ${fmtDM(THROUGH)} (${p.done}/${p.tot} ngày) – hệ số tạm tính theo kế hoạch lũy kế`:'đã đủ dữ liệu'}`; });
+    const st = STAGES.map((s,c)=>{ const p = stageProg(c,THROUGH); return `${SHORT[c]}: ${p.done<=0?'chưa bắt đầu':p.done<p.tot?`đang diễn ra, dữ liệu đến hết ${fmtDM(THROUGH)} (${p.done}/${p.tot} ngày) – hệ số tạm tính theo runrate: doanh thu ${p.done} ngày × ${p.tot}/${p.done}`:'đã đủ dữ liệu'}`; });
     msgs.splice(1,0,['i',st.join(' · ')]);
   }
   if (opts.note) msgs.splice(1,0,['w',opts.note]);
@@ -822,15 +823,15 @@ function partyGIF(amount){
 }
 function stageData(c){
   return LAST.map(r=>{
-    let gop,pct,hs,thuong,net=0,bang='',hang=null,pending=false,partial=false;
+    let gop,pct,hs,thuong,net=0,bang='',hang=null,pending=false,partial=false,tam='';
     if (c>=0){
-      const x = r.ch[c]; gop = r.gopC[c]; pct = x.has?x.pct:null; hs = x.has?x.hs:null; thuong = x.pending?null:x.thuong; pending = !!x.pending; partial = !!x.partial;
+      const x = r.ch[c]; gop = r.gopC[c]; pct = x.has?x.pct:null; hs = x.has?x.hs:null; thuong = x.pending?null:x.thuong; pending = !!x.pending; partial = !!x.partial; if (partial) tam = `runrate = DT ${x.doneDays} ngày × ${x.totDays}/${x.doneDays}`;
       const k = LASTKD.find(k=>k.chang===c && k.r===r); if (k){ net = k.nhan-k.dua; bang = k.bang; hang = k.hang; }
     } else {
-      gop = r.gop; const tg = r.ch.reduce((s,x)=>s+(x.pending?0:(x.tgtBasis ?? x.target ?? 0)),0);
-      pct = tg>0 ? r.rev/tg : null; hs = r.hsAvg; thuong = r.thuong; net = r.kd; partial = r.ch.some(x=>x.partial||x.pending);
+      gop = r.gop; const tg = r.ch.reduce((s,x)=>s+(x.pending?0:(x.target ?? 0)),0);
+      pct = tg>0 ? r.rev/tg : null; hs = r.hsAvg; thuong = r.thuong; net = r.kd; partial = r.ch.some(x=>x.partial||x.pending); if (r.ch.some(x=>x.partial)) tam = 'có chặng tính runrate';
     }
-    return {r,gop,pct,hs,thuong,net,bang,hang,pending,partial,total:pending?null:gop+thuong+net};
+    return {r,gop,pct,hs,thuong,net,bang,hang,pending,partial,tam,total:pending?null:gop+thuong+net};
   });
 }
 function stageTag(i){
@@ -855,7 +856,7 @@ function renderStageView(){
       <div class="blk"><div class="cap">Tiền nhân sự góp</div>${pigSVG(d.level,id+'p')}<div class="val">${fmt(d.gop)}đ</div></div>
       <div class="blk"><div class="cap">% tỉ lệ mục tiêu doanh thu</div>
         <div class="rocket-row">${rocketSVG(d.pct,id+'r')}
-          <div class="side"><b class="pctv">${d.pending?'Chưa bắt đầu':d.pct==null?'—':fmtPct(d.pct)}</b>${d.partial&&!d.pending?`<small class="tam">tạm tính${THROUGH?' đến '+fmtDM(THROUGH):''}</small>`:''}
+          <div class="side"><b class="pctv">${d.pending?'Chưa bắt đầu':d.pct==null?'—':fmtPct(d.pct)}</b>${d.partial&&!d.pending?`<small class="tam">${d.tam||'tạm tính'}${THROUGH?' · đến '+fmtDM(THROUGH):''}</small>`:''}
             <span class="hsv">${c>=0?'Hệ số':'Hệ số bình quân'}<br><b>${d.hs==null?'—':'×'+fmtHs(Math.round(d.hs*1000)/1000)}</b></span>
             <span class="moneyv">Công ty thưởng<br><b>${d.thuong==null?'—':fmt(d.thuong)+'đ'}</b></span></div></div></div>
       <div class="blk">${partyGIF(d.total)}${chip}</div>
@@ -891,7 +892,7 @@ function render(res){
   LASTKD.map(x=>`<tr><td><span class="stage-tag stage-${x.chang}">${SHORT[x.chang]}</span></td><td class="t-left">${esc(x.bang)}</td><td class="t-left">${esc(x.r.name)}</td><td>${fmtPct(x.pct)}</td><td><span class="rank rank-${x.hang}">${x.hang}</span></td><td>${fmt(x.dua)}</td><td>${fmt(x.quy)}</td><td>${fmt(x.nhan)}</td><td>${(x.nhan-x.dua>0?'+':'')+fmt(x.nhan-x.dua)}</td></tr>`).join('')+`</tbody>`;
 
   $('tblDt').innerHTML = `<thead><tr><th>Vùng</th>`+CH.map(c=>`<th>Mục tiêu<br><small>${c}</small></th><th>DT thực tế<br><small>${c}</small></th>`).join('')+`</tr></thead><tbody>`+
-  res.map(r=>`<tr><td>${esc(r.name)}</td>${r.ch.map(x=>`<td>${x.target!=null?fmt(x.target):'—'}${x.partial?`<br><small>lũy kế ${fmt(x.tgtBasis)}</small>`:''}</td><td>${x.pending?'—':fmt(x.rev)}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+  res.map(r=>`<tr><td>${esc(r.name)}</td>${r.ch.map(x=>`<td>${x.target!=null?fmt(x.target):'—'}</td><td>${x.pending?'—':fmt(x.rev)}${x.partial?`<br><small>thực tế ${fmt(x.revReal)} (${x.doneDays}/${x.totDays} ngày)</small>`:''}</td>`).join('')}</tr>`).join('')+`</tbody>`;
 
   $('selV').innerHTML = `<option value="*">Tất cả vùng</option>`+res.map((r,i)=>`<option value="${i}">${esc(r.name)}</option>`).join('');
   renderNs();
