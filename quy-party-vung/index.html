@@ -134,7 +134,6 @@ body {
 }
 
 #stages { --section-ink: var(--green-ink); --section-tint: var(--green-strong); }
-#rules, #cardKd { --section-ink: #91430c; --section-tint: #ffe9c9; }
 .import-card { --section-ink: var(--berry); --section-tint: #fbe2ef; }
 .stage-duration { color: var(--muted); font-size: .82rem; font-weight: 650; }
 .setup-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 20px; }
@@ -305,7 +304,6 @@ tr.sl > td:first-child { padding-left: 28px; }
 table { width: 100%; min-width: 820px; border-spacing: 0; font-size: .86rem; font-variant-numeric: tabular-nums; }
 #tblStage { min-width: 670px; }
 #tbl { min-width: 985px; }
-#tblKd { min-width: 860px; }
 th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 th { color: var(--stage-ink, #5d2e60); background: var(--stage-strong, #f6e8f3); font-weight: 750; }
 th:first-child, td:first-child, .t-left { text-align: left; }
@@ -370,7 +368,6 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
 .rank-1 { --rank-ink: #684605; --rank-edge: #e5b748; --rank-tint: #ffda6c; }
 .rank-2 { --rank-ink: #374456; --rank-edge: #b9c2cf; --rank-tint: #e0e7f0; }
 .rank-3 { --rank-ink: #753910; --rank-edge: #db9e76; --rank-tint: #f6cbad; }
-#tblKd :is(th, td):nth-child(5) { text-align: center; }
 
 @media (max-width: 850px) {
   .hero-content { width: 60%; }
@@ -419,7 +416,6 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
 .col{display:flex;flex-direction:column;gap:12px;padding:10px 8px 12px;border-radius:18px;border:2px solid var(--stage-color,#b01e63);background:linear-gradient(180deg,var(--stage-tint,#fff0f6),#fff 70%);box-shadow:0 8px 20px #4f17470f;transition:transform .2s,box-shadow .2s}
 .col:hover{transform:translateY(-3px);box-shadow:0 14px 28px #4f174720}
 .col h3{margin:0;text-align:center;font-size:1rem;color:var(--stage-ink,#7d1246);display:flex;flex-direction:column;gap:2px}
-.col .bang{font-size:.7rem;font-weight:700;color:var(--stage-color);background:var(--stage-strong);border-radius:99px;padding:1px 8px;align-self:center}
 .blk{border-radius:12px;background:#ffffffcc;padding:6px 4px 8px;text-align:center}
 .cap{font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--stage-ink,#7d1246);margin-bottom:2px}
 .pig{width:100%;height:auto;display:block;max-width:150px;margin:0 auto}
@@ -431,8 +427,6 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
 .pctv{font-size:1.1rem;color:#5b2a86}
 .hsv b,.moneyv b{display:block;color:var(--ink);font-size:.82rem}
 .moneyv b{color:#b4234a}
-.chip{display:inline-block;margin-top:2px;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:800}
-.chip.up{background:#d7f4e5;color:#12513a}.chip.down{background:#ffe3e0;color:#9b2318}
 
 .party{display:flex;flex-direction:column;align-items:center;gap:2px}
 .party-amt{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:5px 12px 6px;border-radius:14px;background:linear-gradient(135deg,#fff4cf,#ffe08a);border:2px solid #d99a1d;box-shadow:0 4px 10px #d99a1d33}
@@ -453,7 +447,7 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
         <span class="period"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>07/12 – 27/12/2026</span>
       </div>
       <h1>Quỹ party <span>vùng</span></h1>
-      <p class="sub">Nhân sự góp theo từng chặng. Công ty thưởng theo hệ số hoàn thành mục tiêu doanh thu vùng. Cùng thi đua qua 3 chặng và thách đấu liên vùng để tăng quỹ party.</p>
+      <p class="sub">Nhân sự góp theo từng chặng. Công ty thưởng theo hệ số hoàn thành mục tiêu doanh thu vùng. Cùng thi đua qua 3 chặng để tăng quỹ party.</p>
     </div>
     <svg class="hero-art" viewBox="0 0 560 386" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
       <defs>
@@ -551,22 +545,6 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
     <div class="tw" role="region" tabindex="0" aria-label="Bảng thể lệ 3 chặng"><table id="tblStage"></table></div>
   </section>
 
-  <div class="setup-grid">
-    <section class="card" id="rules">
-      <div class="card-head">
-        <h2><span class="section-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a3 3 0 0 0 4 3m8-5h4v2a3 3 0 0 1-4 3m-4 2v6m-4 1h8"/></svg></span>Kèo thách đấu liên vùng (từ chặng 2)</h2>
-      </div>
-      <ul class="rules-list" role="list">
-        <li><strong>Bốc thăm chia bảng</strong>Hết chặng 1, mỗi vùng bốc thăm chia bảng và thách đấu với tối đa 2 vùng khác.</li>
-        <li><strong>Đưa vào quỹ</strong>Các vùng tự thống nhất mức đưa vào quỹ, tối đa 50% tiền Công ty thưởng của chặng. Giữ nguyên tiền anh em góp.</li>
-        <li><strong>Chia quỹ thách đấu</strong>Vùng nhất nhận 60%, vùng nhì nhận 40% tổng quỹ thách đấu của bảng. Vùng xếp cuối không nhận.</li>
-        <li><strong>Xếp hạng</strong>Vùng có tỷ lệ hoàn thành mục tiêu doanh thu trong chặng cao hơn xếp trên.</li>
-      </ul>
-      <p class="rule-example"><strong>Ví dụ.</strong> Ba vùng cùng bảng góp 5 triệu mỗi vùng vào quỹ thách đấu, tổng quỹ là 15 triệu. Vùng nhất nhận 9 triệu, vùng nhì nhận 6 triệu, vùng cuối không nhận.</p>
-    </section>
-
-  </div>
-
   <div id="msgs" aria-live="polite"></div>
 
   <section class="card">
@@ -583,7 +561,7 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
       <div class="card-head"><h2>Theo từng chặng</h2></div>
       <div class="stage-tabs" id="stageTabs"></div>
       <div class="cols-wrap" role="region" tabindex="0" aria-label="Số liệu từng vùng theo chặng"><div class="cols" id="stageCols"></div></div>
-      <p class="note">Lợn đất: mức đầy xếp theo thứ hạng tiền góp (góp nhiều nhất đầy nhất, ít nhất vơi nhất), không theo số thực · Tên lửa: vạch thật từ 80% đến 120% mục tiêu doanh thu vùng · Hai người nhảy: số trên đầu là tổng quỹ party = tiền góp + công ty thưởng ± thách đấu</p>
+      <p class="note">Lợn đất: mức đầy xếp theo thứ hạng tiền góp (góp nhiều nhất đầy nhất, ít nhất vơi nhất), không theo số thực · Tên lửa: vạch thật từ 80% đến 120% mục tiêu doanh thu vùng · Hai người nhảy: số trên đầu là tổng quỹ party = tiền góp + công ty thưởng</p>
     </section>
     <section class="card">
       <div class="card-head">
@@ -591,14 +569,7 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
         <button id="btnExport"><span aria-hidden="true">⬇</span> Xuất kết quả Excel</button>
       </div>
       <div class="tw" role="region" tabindex="0" aria-label="Bảng tổng hợp theo vùng"><table id="tbl"></table></div>
-      <p class="note">Công ty thưởng = Σ (tiền góp chặng × hệ số chặng) · Quỹ party vùng = Nhân sự góp + Công ty thưởng + Thách đấu (nhận − đưa vào)</p>
-    </section>
-    <section class="card" id="cardKd" style="display:none">
-      <div class="card-head">
-        <h2><span class="section-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><path d="m8 15-2 6 6-2 6 2-2-6"/></svg></span>2. Kèo thách đấu liên vùng</h2>
-      </div>
-      <div class="tw" role="region" tabindex="0" aria-label="Bảng kết quả kèo thách đấu liên vùng"><table id="tblKd"></table></div>
-      <p class="note">Quỹ đưa vào bị giới hạn tối đa 50% Công ty thưởng của chặng · Nhất 60% – Nhì 40% – còn lại 0 (tính trên tổng quỹ của bảng) · Xếp hạng theo % hoàn thành mục tiêu doanh thu chặng</p>
+      <p class="note">Công ty thưởng = Σ (tiền góp chặng × hệ số chặng) · Quỹ party vùng = Nhân sự góp + Công ty thưởng</p>
     </section>
     <section class="card">
       <div class="card-head">
@@ -617,15 +588,15 @@ tbody tr:hover :is(.pill, .stage-tag, .rank) { box-shadow: 0 2px 7px #54304a20; 
 </main>
 
 <script>
-const DEMO = {"ns":[["Vùng Quỳnh","V1-01","Nhân sự mẫu V1-01",30000,80000,50000],["Vùng Quỳnh","V1-02","Nhân sự mẫu V1-02",50000,50000,120000],["Vùng Quỳnh","V1-03","Nhân sự mẫu V1-03",0,80000,140000],["Vùng Quỳnh","V1-04","Nhân sự mẫu V1-04",20000,30000,140000],["Vùng Quỳnh","V1-05","Nhân sự mẫu V1-05",0,80000,100000],["Vùng Quỳnh","V1-06","Nhân sự mẫu V1-06",0,30000,100000],["Vùng Quỳnh","V1-07","Nhân sự mẫu V1-07",50000,80000,140000],["Vùng Quỳnh","V1-08","Nhân sự mẫu V1-08",30000,80000,50000],["Vùng Quỳnh","V1-09","Nhân sự mẫu V1-09",50000,30000,100000],["Vùng Quỳnh","V1-10","Nhân sự mẫu V1-10",50000,60000,140000],["Vùng Quỳnh","V1-11","Nhân sự mẫu V1-11",50000,30000,120000],["Vùng Quỳnh","V1-12","Nhân sự mẫu V1-12",50000,30000,140000],["Vùng Sang","V2-01","Nhân sự mẫu V2-01",30000,80000,120000],["Vùng Sang","V2-02","Nhân sự mẫu V2-02",50000,60000,100000],["Vùng Sang","V2-03","Nhân sự mẫu V2-03",20000,50000,140000],["Vùng Sang","V2-04","Nhân sự mẫu V2-04",30000,80000,100000],["Vùng Sang","V2-05","Nhân sự mẫu V2-05",20000,80000,120000],["Vùng Sang","V2-06","Nhân sự mẫu V2-06",50000,80000,120000],["Vùng Sang","V2-07","Nhân sự mẫu V2-07",50000,80000,140000],["Vùng Sang","V2-08","Nhân sự mẫu V2-08",30000,80000,120000],["Vùng Sang","V2-09","Nhân sự mẫu V2-09",30000,80000,100000],["Vùng Sang","V2-10","Nhân sự mẫu V2-10",20000,60000,140000],["Vùng Sang","V2-11","Nhân sự mẫu V2-11",30000,30000,100000],["Vùng Cường","V3-01","Nhân sự mẫu V3-01",50000,80000,50000],["Vùng Cường","V3-02","Nhân sự mẫu V3-02",20000,80000,50000],["Vùng Cường","V3-03","Nhân sự mẫu V3-03",50000,50000,120000],["Vùng Cường","V3-04","Nhân sự mẫu V3-04",30000,80000,50000],["Vùng Cường","V3-05","Nhân sự mẫu V3-05",30000,60000,50000],["Vùng Cường","V3-06","Nhân sự mẫu V3-06",50000,80000,50000],["Vùng Cường","V3-07","Nhân sự mẫu V3-07",30000,80000,140000],["Vùng Cường","V3-08","Nhân sự mẫu V3-08",50000,50000,50000],["Vùng Cường","V3-09","Nhân sự mẫu V3-09",20000,60000,140000],["Vùng Cường","V3-10","Nhân sự mẫu V3-10",50000,30000,100000],["Vùng Cường","V3-11","Nhân sự mẫu V3-11",20000,80000,50000],["Vùng Gấm","V4-01","Nhân sự mẫu V4-01",20000,60000,140000],["Vùng Gấm","V4-02","Nhân sự mẫu V4-02",20000,60000,50000],["Vùng Gấm","V4-03","Nhân sự mẫu V4-03",50000,60000,50000],["Vùng Gấm","V4-04","Nhân sự mẫu V4-04",50000,60000,50000],["Vùng Gấm","V4-05","Nhân sự mẫu V4-05",50000,60000,50000],["Vùng Gấm","V4-06","Nhân sự mẫu V4-06",50000,80000,140000],["Vùng Gấm","V4-07","Nhân sự mẫu V4-07",0,80000,50000],["Vùng Gấm","V4-08","Nhân sự mẫu V4-08",20000,30000,140000],["Vùng Gấm","V4-09","Nhân sự mẫu V4-09",50000,80000,100000],["Vùng Quang","V5-01","Nhân sự mẫu V5-01",50000,50000,50000],["Vùng Quang","V5-02","Nhân sự mẫu V5-02",50000,80000,50000],["Vùng Quang","V5-03","Nhân sự mẫu V5-03",0,80000,140000],["Vùng Quang","V5-04","Nhân sự mẫu V5-04",30000,60000,50000],["Vùng Quang","V5-05","Nhân sự mẫu V5-05",50000,50000,120000],["Vùng Quang","V5-06","Nhân sự mẫu V5-06",0,30000,140000],["Vùng Quang","V5-07","Nhân sự mẫu V5-07",50000,50000,140000],["Vùng Quang","V5-08","Nhân sự mẫu V5-08",50000,60000,120000],["Vùng Quang","V5-09","Nhân sự mẫu V5-09",50000,30000,50000],["Vùng Quang","V5-10","Nhân sự mẫu V5-10",50000,80000,100000],["Vùng Quang","V5-11","Nhân sự mẫu V5-11",50000,30000,120000],["Vùng Quang","V5-12","Nhân sự mẫu V5-12",20000,80000,120000],["Vùng Quyền","V6-01","Nhân sự mẫu V6-01",30000,80000,50000],["Vùng Quyền","V6-02","Nhân sự mẫu V6-02",20000,30000,140000],["Vùng Quyền","V6-03","Nhân sự mẫu V6-03",0,60000,140000],["Vùng Quyền","V6-04","Nhân sự mẫu V6-04",50000,30000,140000],["Vùng Quyền","V6-05","Nhân sự mẫu V6-05",20000,60000,100000],["Vùng Quyền","V6-06","Nhân sự mẫu V6-06",30000,30000,120000],["Vùng Quyền","V6-07","Nhân sự mẫu V6-07",20000,30000,100000],["Vùng Quyền","V6-08","Nhân sự mẫu V6-08",30000,80000,100000],["Vùng Đức","V7-01","Nhân sự mẫu V7-01",50000,80000,140000],["Vùng Đức","V7-02","Nhân sự mẫu V7-02",20000,80000,140000],["Vùng Đức","V7-03","Nhân sự mẫu V7-03",30000,30000,140000],["Vùng Đức","V7-04","Nhân sự mẫu V7-04",50000,50000,100000],["Vùng Đức","V7-05","Nhân sự mẫu V7-05",20000,30000,50000],["Vùng Đức","V7-06","Nhân sự mẫu V7-06",30000,80000,140000],["Vùng Đức","V7-07","Nhân sự mẫu V7-07",20000,80000,100000],["Vùng Đức","V7-08","Nhân sự mẫu V7-08",0,50000,140000],["Vùng Đức","V7-09","Nhân sự mẫu V7-09",0,30000,140000],["Vùng Đức","V7-10","Nhân sự mẫu V7-10",20000,80000,50000],["Vùng Đức","V7-11","Nhân sự mẫu V7-11",0,80000,120000]],"dt":[["Vùng Quỳnh","Salon mẫu V1-1",311955000,266604000,296117000],["Vùng Quỳnh","Salon mẫu V1-2",317217000,304239000,304993000],["Vùng Quỳnh","Salon mẫu V1-3",248302000,254570000,260674000],["Vùng Quỳnh","Salon mẫu V1-4",229372000,279218000,213943000],["Vùng Quỳnh","Salon mẫu V1-5",247331000,241892000,303835000],["Vùng Quỳnh","Salon mẫu V1-6",255202000,292676000,304618000],["Vùng Quỳnh","Salon mẫu V1-7",305371000,278041000,255940000],["Vùng Sang","Salon mẫu V2-1",280321000,349269000,321694000],["Vùng Sang","Salon mẫu V2-2",282432000,343384000,272695000],["Vùng Sang","Salon mẫu V2-3",319488000,276994000,373172000],["Vùng Sang","Salon mẫu V2-4",311466000,335238000,323069000],["Vùng Sang","Salon mẫu V2-5",298175000,337412000,351447000],["Vùng Sang","Salon mẫu V2-6",308821000,306545000,298130000],["Vùng Sang","Salon mẫu V2-7",276977000,314959000,258983000],["Vùng Cường","Salon mẫu V3-1",261371000,395388000,315142000],["Vùng Cường","Salon mẫu V3-2",325130000,326555000,340893000],["Vùng Cường","Salon mẫu V3-3",282025000,348496000,257409000],["Vùng Cường","Salon mẫu V3-4",347881000,301462000,254912000],["Vùng Cường","Salon mẫu V3-5",321740000,323510000,350967000],["Vùng Cường","Salon mẫu V3-6",260584000,354680000,278826000],["Vùng Cường","Salon mẫu V3-7",343409000,301789000,300469000],["Vùng Gấm","Salon mẫu V4-1",321503000,368564000,362481000],["Vùng Gấm","Salon mẫu V4-2",399020000,375367000,286531000],["Vùng Gấm","Salon mẫu V4-3",343189000,356045000,320021000],["Vùng Gấm","Salon mẫu V4-4",388483000,326070000,300616000],["Vùng Gấm","Salon mẫu V4-5",315371000,296830000,280524000],["Vùng Gấm","Salon mẫu V4-6",332064000,279945000,338536000],["Vùng Gấm","Salon mẫu V4-7",371321000,274179000,409221000],["Vùng Quang","Salon mẫu V5-1",354572000,293935000,424368000],["Vùng Quang","Salon mẫu V5-2",437903000,388189000,400277000],["Vùng Quang","Salon mẫu V5-3",463976000,311893000,433202000],["Vùng Quang","Salon mẫu V5-4",482698000,363786000,400439000],["Vùng Quang","Salon mẫu V5-5",385919000,416644000,341415000],["Vùng Quang","Salon mẫu V5-6",363134000,393040000,317534000],["Vùng Quang","Salon mẫu V5-7",366378000,382513000,450565000],["Vùng Quyền","Salon mẫu V6-1",402539000,419330000,382190000],["Vùng Quyền","Salon mẫu V6-2",361401000,444331000,399506000],["Vùng Quyền","Salon mẫu V6-3",371498000,397787000,416136000],["Vùng Quyền","Salon mẫu V6-4",326925000,398263000,386960000],["Vùng Quyền","Salon mẫu V6-5",376986000,320764000,451814000],["Vùng Quyền","Salon mẫu V6-6",303274000,383806000,352768000],["Vùng Quyền","Salon mẫu V6-7",321878000,341639000,339575000],["Vùng Đức","Salon mẫu V7-1",429387000,399376000,347911000],["Vùng Đức","Salon mẫu V7-2",480358000,450766000,459250000],["Vùng Đức","Salon mẫu V7-3",412341000,389623000,435167000],["Vùng Đức","Salon mẫu V7-4",428060000,408207000,471048000],["Vùng Đức","Salon mẫu V7-5",448913000,359506000,480034000],["Vùng Đức","Salon mẫu V7-6",455937000,501032000,460946000],["Vùng Đức","Salon mẫu V7-7",485404000,480389000,458144000]],"mt":[["Vùng Quỳnh",2553000000,2458000000,2366000000],["Vùng Sang",2361000000,2695000000,2471000000],["Vùng Cường",2354000000,2502000000,2358000000],["Vùng Gấm",2601000000,2300000000,2369000000],["Vùng Quang",2693000000,2500000000,2636000000],["Vùng Quyền",2325000000,2416000000,2415000000],["Vùng Đức",2617000000,2430000000,2490000000]],"kd":[["Vùng Quỳnh","A",100000,250000],["Vùng Sang","A",100000,250000],["Vùng Cường","A",100000,250000],["Vùng Gấm","B",150000,300000],["Vùng Quang","B",150000,300000],["Vùng Quyền","C",200000,400000],["Vùng Đức","C",200000,400000]],"tpl2":{"ns":[["Vùng Quỳnh","V1-01","Nguyễn Văn A (ví dụ)",50000,80000,140000,1],["Vùng Quỳnh","V1-02","Trần Văn B (ví dụ)",30000,50000,100000,1]],"dt":[["Vùng Quỳnh","Salon ví dụ 1",300000000,320000000,310000000],["Vùng Quỳnh","Salon ví dụ 2",280000000,290000000,300000000]],"mt":[["Vùng Quỳnh",600000000,600000000,600000000]],"kd":[["Vùng Quỳnh","A",100000,250000]],"cfg":[["Du_lieu_den_ngay",""]]},"heads":{"NS_gop":["Vùng","Mã NV","Họ tên","Tiền góp Chặng 1 (07–13/12)","Tiền góp Chặng 2 (14–20/12)","Tiền góp Chặng 3 (21–27/12)","Số người (để trống = 1)"],"Doanh_thu_salon":["Vùng","Salon","DT thực tế Chặng 1 (07–13/12)","DT thực tế Chặng 2 (14–20/12)","DT thực tế Chặng 3 (21–27/12)"],"Muc_tieu_vung":["Vùng","Mục tiêu DT vùng Chặng 1 (07–13/12)","Mục tiêu DT vùng Chặng 2 (14–20/12)","Mục tiêu DT vùng Chặng 3 (21–27/12)"],"Keo_thach_dau":["Vùng","Bảng","Quỹ thách đấu chặng 2 (VNĐ)","Quỹ thách đấu chặng 3 (VNĐ)"],"Cau_hinh":["Thông số","Giá trị"]},"ch":["Chặng 1 (07–13/12)","Chặng 2 (14–20/12)","Chặng 3 (21–27/12)"],"cfg":[["Du_lieu_den_ngay",""]],"t12":{"ns":[["Vùng Quỳnh","—","Đăng ký tham gia: 85 nhân sự (góp mức tối đa)",50000,80000,140000,85],["Vùng Sang","—","Đăng ký tham gia: 191 nhân sự (góp mức tối đa)",50000,80000,140000,191],["Vùng Cường","—","Đăng ký tham gia: 127 nhân sự (góp mức tối đa)",50000,80000,140000,127],["Vùng Quang","—","Đăng ký tham gia: 66 nhân sự (góp mức tối đa)",50000,80000,140000,66],["Vùng Đức","—","Đăng ký tham gia: 164 nhân sự (góp mức tối đa)",50000,80000,140000,164],["Vùng Gấm","—","Đăng ký tham gia: 113 nhân sự (góp mức tối đa)",50000,80000,140000,113],["Vùng Quyền","—","Đăng ký tham gia: 134 nhân sự (góp mức tối đa)",50000,80000,140000,134]],"dt":[["Vùng Quỳnh","346 KT",60162735,53455856,22104615],["Vùng Sang","8 CVL",110325835,114444771,40031265],["Vùng Quang","12 LDT",97274661,90590326,33120284],["Vùng Đức","382 NT",178787284,148978782,64629168],["Vùng Sang","575 AC",92881808,99826021,38296571],["Vùng Sang","927 HG",170156362,152691730,48306694],["Vùng Cường","103 TN",224735105,224378727,92574076],["Vùng Quyền","25 TD",124611254,145395008,58984801],["Vùng Quang","483 TN",90655197,85244107,25802268],["Vùng Sang","708 LTT",61186223,52713965,16625686],["Vùng Quyền","420 HTP",117410193,122187706,41487096],["Vùng Sang","730 TL10",111918330,114675501,37977428],["Vùng Cường","80 PL BD",102586650,94438868,31440685],["Vùng Quang","1180 QT",73587154,72209590,21501643],["Vùng Cường","29 HB",84374157,94602647,32052120],["Vùng Cường","255 NAN",82062695,82805166,30154025],["Vùng Sang","312 LVS",134432189,155234067,45774657],["Vùng Quyền","113 THD AG",27065714,42953683,9894667],["Vùng Quỳnh","363 LNQ TN",60298666,81138500,23289214],["Vùng Quang","76 PVH",56263711,53549190,21587666],["Vùng Quyền","236 DBT",95147664,92902798,31435540],["Vùng Gấm","10 TP",100791603,101950764,34383500],["Vùng Quỳnh","168 NVC",142227175,118820213,55255660],["Vùng Quyền","237 NTT",187369126,175080906,72227687],["Vùng Đức","109 TQH",121861550,96575696,39705811],["Vùng Sang","99 TSN",145435184,141861286,50014539],["Vùng Gấm","50BT4 NPC LD",113623156,97122036,37775815],["Vùng Quyền","186 DTH",113663954,108514234,51800742],["Vùng Cường","36 N1 BD",58199454,69094217,22632477],["Vùng Đức","116 TK",190355622,164157497,66340437],["Vùng Sang","190 HB",70879095,76122924,22914069],["Vùng Gấm","264 LLQ",58612646,58742382,24689382],["Vùng Sang","145 THT",178017441,186285452,68967784],["Vùng Đức","90 NH",65339308,59117042,28642811],["Vùng Gấm","202 DC",91116596,78063596,23464473],["Vùng Đức","65 CD",48109503,51635359,16726286],["Vùng Quyền","7 DTP LA",35965824,30796953,9403167],["Vùng Quỳnh","39 HBT",96162001,77133515,34536443],["Vùng Quỳnh","4 LQD BN",26871358,24112190,13755690],["Vùng Cường","401/1 NDT",56507668,42677217,18116048],["Vùng Gấm","148 TD",49106116,33784121,14905443],["Vùng Đức","58 NVC NA",35168930,31384263,15015620],["Vùng Đức","62 LH",47870861,41803802,17194429],["Vùng Đức","290 QT TH",40987257,41840073,14299976],["Vùng Đức","304 NT TH",36760187,32910768,18096469],["Vùng Đức","80 TP TH",47020254,45173420,17769110],["Vùng Đức","595 BT TH",31723401,31161297,8130667],["Vùng Đức","68 LN NA",20054429,20363000,7977690],["Vùng Gấm","11 PKT",44983013,38067776,15418355],["Vùng Gấm","55A NVL",56638634,48441838,24871467],["Vùng Cường","1371 PVT",43988025,42113723,12756500],["Vùng Cường","1146 KVC",59861640,48533795,17909762],["Vùng Gấm","173 TN",80245756,65178497,34935851],["Vùng Quang","32 NAT",48973328,50104096,18843739],["Vùng Quỳnh","362 NGT BN",129321802,110855599,41851979],["Vùng Gấm","186 QT",21992182,15843525,6969857]],"mt":[["Vùng Quỳnh",764276805,764276805,764276805],["Vùng Sang",1519818396,1519818396,1519818396],["Vùng Cường",970544189,970544189,970544189],["Vùng Gấm",924930100,924930100,924930100],["Vùng Quang",503079197,503079197,503079197],["Vùng Quyền",1015862230,1015862230,1015862230],["Vùng Đức",1231688870,1231688870,1231688870]],"kd":[],"through":"2026-12-23","cfg":[["Du_lieu_den_ngay","2026-12-23"]],"note":"Tháng 12/2026: mục tiêu doanh thu theo salon cộng theo vùng ÷ 31 ngày × 7 ngày mỗi chặng; tiền góp = số nhân sự đăng ký tham gia (bảng cập nhật 21/12) × mức tối đa mỗi chặng; doanh thu thực tế đủ chặng 1 (07–13/12) và chặng 2 (14–20/12); chặng 3 mới có 21–23/12 (3/7 ngày) nên tính runrate: doanh thu 3 ngày × 7/3.","mthang":{"Vùng Quỳnh":3384654424,"Vùng Sang":6730624323,"Vùng Cường":4298124264,"Vùng Gấm":4096119016,"Vùng Quang":2227922159,"Vùng Quyền":4498818447,"Vùng Đức":5454622139},"mtsalon":{"346 KT":316355130,"8 CVL":707452115,"12 LDT":591660029,"382 NT":1177707094,"575 AC":641013507,"927 HG":1007382122,"103 TN":1356324045,"25 TD":860074704,"483 TN":492169275,"708 LTT":341920294,"420 HTP":763911746,"730 TL10":667860360,"80 PL BD":538713546,"1180 QT":481397038,"29 HB":533598595,"255 NAN":523371500,"312 LVS":899973777,"113 THD AG":205705404,"363 LNQ TN":420514349,"76 PVH":354365943,"236 DBT":594173499,"10 TP":655779150,"168 NVC":1061172882,"237 NTT":1120150985,"109 TQH":720045151,"99 TSN":908614423,"50BT4 NPC LD":660238399,"186 DTH":710759070,"36 N1 BD":373064181,"116 TK":1082821472,"190 HB":448101095,"264 LLQ":438011277,"145 THT":1108306630,"90 NH":433883915,"202 DC":561876591,"65 CD":378790728,"7 DTP LA":244043039,"39 HBT":500609315,"4 LQD BN":158269848,"401/1 NDT":332968988,"148 TD":315116963,"58 NVC NA":211698610,"62 LH":293363053,"290 QT TH":234167267,"304 NT TH":273406488,"80 TP TH":261373040,"595 BT TH":236904093,"186 QT":150602773,"68 LN NA":150461228,"11 PKT":362215056,"55A NVL":433185221,"1371 PVT":317203864,"1146 KVC":322879545,"173 TN":519093586,"32 NAT":308329874,"362 NGT BN":927732900}}};
+const DEMO = {"ns":[["Vùng Quỳnh","V1-01","Nhân sự mẫu V1-01",30000,80000,50000],["Vùng Quỳnh","V1-02","Nhân sự mẫu V1-02",50000,50000,120000],["Vùng Quỳnh","V1-03","Nhân sự mẫu V1-03",0,80000,140000],["Vùng Quỳnh","V1-04","Nhân sự mẫu V1-04",20000,30000,140000],["Vùng Quỳnh","V1-05","Nhân sự mẫu V1-05",0,80000,100000],["Vùng Quỳnh","V1-06","Nhân sự mẫu V1-06",0,30000,100000],["Vùng Quỳnh","V1-07","Nhân sự mẫu V1-07",50000,80000,140000],["Vùng Quỳnh","V1-08","Nhân sự mẫu V1-08",30000,80000,50000],["Vùng Quỳnh","V1-09","Nhân sự mẫu V1-09",50000,30000,100000],["Vùng Quỳnh","V1-10","Nhân sự mẫu V1-10",50000,60000,140000],["Vùng Quỳnh","V1-11","Nhân sự mẫu V1-11",50000,30000,120000],["Vùng Quỳnh","V1-12","Nhân sự mẫu V1-12",50000,30000,140000],["Vùng Sang","V2-01","Nhân sự mẫu V2-01",30000,80000,120000],["Vùng Sang","V2-02","Nhân sự mẫu V2-02",50000,60000,100000],["Vùng Sang","V2-03","Nhân sự mẫu V2-03",20000,50000,140000],["Vùng Sang","V2-04","Nhân sự mẫu V2-04",30000,80000,100000],["Vùng Sang","V2-05","Nhân sự mẫu V2-05",20000,80000,120000],["Vùng Sang","V2-06","Nhân sự mẫu V2-06",50000,80000,120000],["Vùng Sang","V2-07","Nhân sự mẫu V2-07",50000,80000,140000],["Vùng Sang","V2-08","Nhân sự mẫu V2-08",30000,80000,120000],["Vùng Sang","V2-09","Nhân sự mẫu V2-09",30000,80000,100000],["Vùng Sang","V2-10","Nhân sự mẫu V2-10",20000,60000,140000],["Vùng Sang","V2-11","Nhân sự mẫu V2-11",30000,30000,100000],["Vùng Cường","V3-01","Nhân sự mẫu V3-01",50000,80000,50000],["Vùng Cường","V3-02","Nhân sự mẫu V3-02",20000,80000,50000],["Vùng Cường","V3-03","Nhân sự mẫu V3-03",50000,50000,120000],["Vùng Cường","V3-04","Nhân sự mẫu V3-04",30000,80000,50000],["Vùng Cường","V3-05","Nhân sự mẫu V3-05",30000,60000,50000],["Vùng Cường","V3-06","Nhân sự mẫu V3-06",50000,80000,50000],["Vùng Cường","V3-07","Nhân sự mẫu V3-07",30000,80000,140000],["Vùng Cường","V3-08","Nhân sự mẫu V3-08",50000,50000,50000],["Vùng Cường","V3-09","Nhân sự mẫu V3-09",20000,60000,140000],["Vùng Cường","V3-10","Nhân sự mẫu V3-10",50000,30000,100000],["Vùng Cường","V3-11","Nhân sự mẫu V3-11",20000,80000,50000],["Vùng Gấm","V4-01","Nhân sự mẫu V4-01",20000,60000,140000],["Vùng Gấm","V4-02","Nhân sự mẫu V4-02",20000,60000,50000],["Vùng Gấm","V4-03","Nhân sự mẫu V4-03",50000,60000,50000],["Vùng Gấm","V4-04","Nhân sự mẫu V4-04",50000,60000,50000],["Vùng Gấm","V4-05","Nhân sự mẫu V4-05",50000,60000,50000],["Vùng Gấm","V4-06","Nhân sự mẫu V4-06",50000,80000,140000],["Vùng Gấm","V4-07","Nhân sự mẫu V4-07",0,80000,50000],["Vùng Gấm","V4-08","Nhân sự mẫu V4-08",20000,30000,140000],["Vùng Gấm","V4-09","Nhân sự mẫu V4-09",50000,80000,100000],["Vùng Quang","V5-01","Nhân sự mẫu V5-01",50000,50000,50000],["Vùng Quang","V5-02","Nhân sự mẫu V5-02",50000,80000,50000],["Vùng Quang","V5-03","Nhân sự mẫu V5-03",0,80000,140000],["Vùng Quang","V5-04","Nhân sự mẫu V5-04",30000,60000,50000],["Vùng Quang","V5-05","Nhân sự mẫu V5-05",50000,50000,120000],["Vùng Quang","V5-06","Nhân sự mẫu V5-06",0,30000,140000],["Vùng Quang","V5-07","Nhân sự mẫu V5-07",50000,50000,140000],["Vùng Quang","V5-08","Nhân sự mẫu V5-08",50000,60000,120000],["Vùng Quang","V5-09","Nhân sự mẫu V5-09",50000,30000,50000],["Vùng Quang","V5-10","Nhân sự mẫu V5-10",50000,80000,100000],["Vùng Quang","V5-11","Nhân sự mẫu V5-11",50000,30000,120000],["Vùng Quang","V5-12","Nhân sự mẫu V5-12",20000,80000,120000],["Vùng Quyền","V6-01","Nhân sự mẫu V6-01",30000,80000,50000],["Vùng Quyền","V6-02","Nhân sự mẫu V6-02",20000,30000,140000],["Vùng Quyền","V6-03","Nhân sự mẫu V6-03",0,60000,140000],["Vùng Quyền","V6-04","Nhân sự mẫu V6-04",50000,30000,140000],["Vùng Quyền","V6-05","Nhân sự mẫu V6-05",20000,60000,100000],["Vùng Quyền","V6-06","Nhân sự mẫu V6-06",30000,30000,120000],["Vùng Quyền","V6-07","Nhân sự mẫu V6-07",20000,30000,100000],["Vùng Quyền","V6-08","Nhân sự mẫu V6-08",30000,80000,100000],["Vùng Đức","V7-01","Nhân sự mẫu V7-01",50000,80000,140000],["Vùng Đức","V7-02","Nhân sự mẫu V7-02",20000,80000,140000],["Vùng Đức","V7-03","Nhân sự mẫu V7-03",30000,30000,140000],["Vùng Đức","V7-04","Nhân sự mẫu V7-04",50000,50000,100000],["Vùng Đức","V7-05","Nhân sự mẫu V7-05",20000,30000,50000],["Vùng Đức","V7-06","Nhân sự mẫu V7-06",30000,80000,140000],["Vùng Đức","V7-07","Nhân sự mẫu V7-07",20000,80000,100000],["Vùng Đức","V7-08","Nhân sự mẫu V7-08",0,50000,140000],["Vùng Đức","V7-09","Nhân sự mẫu V7-09",0,30000,140000],["Vùng Đức","V7-10","Nhân sự mẫu V7-10",20000,80000,50000],["Vùng Đức","V7-11","Nhân sự mẫu V7-11",0,80000,120000]],"dt":[["Vùng Quỳnh","Salon mẫu V1-1",311955000,266604000,296117000],["Vùng Quỳnh","Salon mẫu V1-2",317217000,304239000,304993000],["Vùng Quỳnh","Salon mẫu V1-3",248302000,254570000,260674000],["Vùng Quỳnh","Salon mẫu V1-4",229372000,279218000,213943000],["Vùng Quỳnh","Salon mẫu V1-5",247331000,241892000,303835000],["Vùng Quỳnh","Salon mẫu V1-6",255202000,292676000,304618000],["Vùng Quỳnh","Salon mẫu V1-7",305371000,278041000,255940000],["Vùng Sang","Salon mẫu V2-1",280321000,349269000,321694000],["Vùng Sang","Salon mẫu V2-2",282432000,343384000,272695000],["Vùng Sang","Salon mẫu V2-3",319488000,276994000,373172000],["Vùng Sang","Salon mẫu V2-4",311466000,335238000,323069000],["Vùng Sang","Salon mẫu V2-5",298175000,337412000,351447000],["Vùng Sang","Salon mẫu V2-6",308821000,306545000,298130000],["Vùng Sang","Salon mẫu V2-7",276977000,314959000,258983000],["Vùng Cường","Salon mẫu V3-1",261371000,395388000,315142000],["Vùng Cường","Salon mẫu V3-2",325130000,326555000,340893000],["Vùng Cường","Salon mẫu V3-3",282025000,348496000,257409000],["Vùng Cường","Salon mẫu V3-4",347881000,301462000,254912000],["Vùng Cường","Salon mẫu V3-5",321740000,323510000,350967000],["Vùng Cường","Salon mẫu V3-6",260584000,354680000,278826000],["Vùng Cường","Salon mẫu V3-7",343409000,301789000,300469000],["Vùng Gấm","Salon mẫu V4-1",321503000,368564000,362481000],["Vùng Gấm","Salon mẫu V4-2",399020000,375367000,286531000],["Vùng Gấm","Salon mẫu V4-3",343189000,356045000,320021000],["Vùng Gấm","Salon mẫu V4-4",388483000,326070000,300616000],["Vùng Gấm","Salon mẫu V4-5",315371000,296830000,280524000],["Vùng Gấm","Salon mẫu V4-6",332064000,279945000,338536000],["Vùng Gấm","Salon mẫu V4-7",371321000,274179000,409221000],["Vùng Quang","Salon mẫu V5-1",354572000,293935000,424368000],["Vùng Quang","Salon mẫu V5-2",437903000,388189000,400277000],["Vùng Quang","Salon mẫu V5-3",463976000,311893000,433202000],["Vùng Quang","Salon mẫu V5-4",482698000,363786000,400439000],["Vùng Quang","Salon mẫu V5-5",385919000,416644000,341415000],["Vùng Quang","Salon mẫu V5-6",363134000,393040000,317534000],["Vùng Quang","Salon mẫu V5-7",366378000,382513000,450565000],["Vùng Quyền","Salon mẫu V6-1",402539000,419330000,382190000],["Vùng Quyền","Salon mẫu V6-2",361401000,444331000,399506000],["Vùng Quyền","Salon mẫu V6-3",371498000,397787000,416136000],["Vùng Quyền","Salon mẫu V6-4",326925000,398263000,386960000],["Vùng Quyền","Salon mẫu V6-5",376986000,320764000,451814000],["Vùng Quyền","Salon mẫu V6-6",303274000,383806000,352768000],["Vùng Quyền","Salon mẫu V6-7",321878000,341639000,339575000],["Vùng Đức","Salon mẫu V7-1",429387000,399376000,347911000],["Vùng Đức","Salon mẫu V7-2",480358000,450766000,459250000],["Vùng Đức","Salon mẫu V7-3",412341000,389623000,435167000],["Vùng Đức","Salon mẫu V7-4",428060000,408207000,471048000],["Vùng Đức","Salon mẫu V7-5",448913000,359506000,480034000],["Vùng Đức","Salon mẫu V7-6",455937000,501032000,460946000],["Vùng Đức","Salon mẫu V7-7",485404000,480389000,458144000]],"mt":[["Vùng Quỳnh",2553000000,2458000000,2366000000],["Vùng Sang",2361000000,2695000000,2471000000],["Vùng Cường",2354000000,2502000000,2358000000],["Vùng Gấm",2601000000,2300000000,2369000000],["Vùng Quang",2693000000,2500000000,2636000000],["Vùng Quyền",2325000000,2416000000,2415000000],["Vùng Đức",2617000000,2430000000,2490000000]],"kd":[["Vùng Quỳnh","A",100000,250000],["Vùng Sang","A",100000,250000],["Vùng Cường","A",100000,250000],["Vùng Gấm","B",150000,300000],["Vùng Quang","B",150000,300000],["Vùng Quyền","C",200000,400000],["Vùng Đức","C",200000,400000]],"tpl2":{"ns":[["Vùng Quỳnh","V1-01","Nguyễn Văn A (ví dụ)",50000,80000,140000,1],["Vùng Quỳnh","V1-02","Trần Văn B (ví dụ)",30000,50000,100000,1]],"dt":[["Vùng Quỳnh","Salon ví dụ 1",300000000,320000000,310000000],["Vùng Quỳnh","Salon ví dụ 2",280000000,290000000,300000000]],"mt":[["Vùng Quỳnh",600000000,600000000,600000000]],"kd":[["Vùng Quỳnh","A",100000,250000]],"cfg":[["Du_lieu_den_ngay",""]]},"heads":{"NS_gop":["Vùng","Mã NV","Họ tên","Tiền góp Chặng 1 (07–13/12)","Tiền góp Chặng 2 (14–20/12)","Tiền góp Chặng 3 (21–27/12)","Số người (để trống = 1)"],"Doanh_thu_salon":["Vùng","Salon","DT thực tế Chặng 1 (07–13/12)","DT thực tế Chặng 2 (14–20/12)","DT thực tế Chặng 3 (21–27/12)"],"Muc_tieu_vung":["Vùng","Mục tiêu DT vùng Chặng 1 (07–13/12)","Mục tiêu DT vùng Chặng 2 (14–20/12)","Mục tiêu DT vùng Chặng 3 (21–27/12)"],"Cau_hinh":["Thông số","Giá trị"]},"ch":["Chặng 1 (07–13/12)","Chặng 2 (14–20/12)","Chặng 3 (21–27/12)"],"cfg":[["Du_lieu_den_ngay",""]],"t12":{"ns":[["Vùng Quỳnh","—","Đăng ký tham gia: 85 nhân sự (góp mức tối đa)",50000,80000,140000,85],["Vùng Sang","—","Đăng ký tham gia: 191 nhân sự (góp mức tối đa)",50000,80000,140000,191],["Vùng Cường","—","Đăng ký tham gia: 127 nhân sự (góp mức tối đa)",50000,80000,140000,127],["Vùng Quang","—","Đăng ký tham gia: 66 nhân sự (góp mức tối đa)",50000,80000,140000,66],["Vùng Đức","—","Đăng ký tham gia: 164 nhân sự (góp mức tối đa)",50000,80000,140000,164],["Vùng Gấm","—","Đăng ký tham gia: 113 nhân sự (góp mức tối đa)",50000,80000,140000,113],["Vùng Quyền","—","Đăng ký tham gia: 134 nhân sự (góp mức tối đa)",50000,80000,140000,134]],"dt":[["Vùng Quỳnh","346 KT",60162735,53455856,31659616],["Vùng Sang","8 CVL",110325835,114444771,58366503],["Vùng Quang","12 LDT",97274661,90590326,47817808],["Vùng Đức","382 NT",178787284,148978782,85340564],["Vùng Sang","575 AC",92881808,99826021,54880996],["Vùng Sang","927 HG",170156362,152691730,65270093],["Vùng Cường","103 TN",224735105,224378727,133097809],["Vùng Quyền","25 TD",124611254,145395008,81156914],["Vùng Quang","483 TN",90655197,85244107,37510125],["Vùng Sang","708 LTT",61186223,52713965,22309401],["Vùng Quyền","420 HTP",117410193,122187706,58630497],["Vùng Sang","730 TL10",111918330,114675501,53304428],["Vùng Cường","80 PL BD",102586650,94438868,40250014],["Vùng Quang","1180 QT",73587154,72209590,31806476],["Vùng Cường","29 HB",84374157,94602647,44781834],["Vùng Cường","255 NAN",82062695,82805166,39181978],["Vùng Sang","312 LVS",134432189,155234067,63163595],["Vùng Quyền","113 THD AG",27065714,42953683,15464381],["Vùng Quỳnh","363 LNQ TN",60298666,81138500,32717904],["Vùng Quang","76 PVH",56263711,53549190,29811523],["Vùng Quyền","236 DBT",95147664,92902798,44660064],["Vùng Gấm","10 TP",100791603,101950764,49008695],["Vùng Quỳnh","168 NVC",142227175,118820213,75050873],["Vùng Quyền","237 NTT",187369126,175080906,99207473],["Vùng Đức","109 TQH",121861550,96575696,59038645],["Vùng Sang","99 TSN",145435184,141861286,67666514],["Vùng Gấm","50BT4 NPC LD",113623156,97122036,49412244],["Vùng Quyền","186 DTH",113663954,108514234,70698714],["Vùng Cường","36 N1 BD",58199454,69094217,32751763],["Vùng Đức","116 TK",190355622,164157497,88013509],["Vùng Sang","190 HB",70879095,76122924,31533213],["Vùng Gấm","264 LLQ",58612646,58742382,32507140],["Vùng Sang","145 THT",178017441,186285452,89611661],["Vùng Đức","90 NH",65339308,59117042,38756121],["Vùng Gấm","202 DC",91116596,78063596,31396330],["Vùng Đức","65 CD",48109503,51635359,23054763],["Vùng Quyền","7 DTP LA",35965824,30796953,13305548],["Vùng Quỳnh","39 HBT",96162001,77133515,44187087],["Vùng Quỳnh","4 LQD BN",26871358,24112190,16380690],["Vùng Cường","401/1 NDT",56507668,42677217,25916595],["Vùng Gấm","148 TD",49106116,33784121,20277086],["Vùng Đức","58 NVC NA",35168930,31384263,21277763],["Vùng Đức","62 LH",47870861,41803802,24092572],["Vùng Đức","290 QT TH",40987257,41840073,18127101],["Vùng Đức","304 NT TH",36760187,32910768,25781041],["Vùng Đức","80 TP TH",47020254,45173420,25186110],["Vùng Đức","595 BT TH",31723401,31161297,10328596],["Vùng Đức","68 LN NA",20054429,20363000,9864357],["Vùng Gấm","11 PKT",44983013,38067776,22170285],["Vùng Gấm","55A NVL",56638634,48441838,31479729],["Vùng Cường","1371 PVT",43988025,42113723,19209357],["Vùng Cường","1146 KVC",59861640,48533795,25484619],["Vùng Gấm","173 TN",80245756,65178497,47031852],["Vùng Quang","32 NAT",48973328,50104096,25644796],["Vùng Quỳnh","362 NGT BN",129321802,110855599,60709645],["Vùng Gấm","186 QT",21992182,15843525,8344857]],"mt":[["Vùng Quỳnh",764276805,764276805,764276805],["Vùng Sang",1519818396,1519818396,1519818396],["Vùng Cường",970544189,970544189,970544189],["Vùng Gấm",924930100,924930100,924930100],["Vùng Quang",503079197,503079197,503079197],["Vùng Quyền",1015862230,1015862230,1015862230],["Vùng Đức",1231688870,1231688870,1231688870]],"kd":[],"through":"2026-12-24","cfg":[["Du_lieu_den_ngay","2026-12-24"]],"note":"Tháng 12/2026: mục tiêu doanh thu theo salon cộng theo vùng ÷ 31 ngày × 7 ngày mỗi chặng; tiền góp = số nhân sự đăng ký tham gia (bảng cập nhật 21/12) × mức tối đa mỗi chặng; doanh thu thực tế đủ chặng 1 (07–13/12) và chặng 2 (14–20/12); chặng 3 mới có 21–24/12 (4/7 ngày) nên tính runrate: doanh thu 4 ngày × 7/4.","mthang":{"Vùng Quỳnh":3384654424,"Vùng Sang":6730624323,"Vùng Cường":4298124264,"Vùng Gấm":4096119016,"Vùng Quang":2227922159,"Vùng Quyền":4498818447,"Vùng Đức":5454622139},"mtsalon":{"346 KT":316355130,"8 CVL":707452115,"12 LDT":591660029,"382 NT":1177707094,"575 AC":641013507,"927 HG":1007382122,"103 TN":1356324045,"25 TD":860074704,"483 TN":492169275,"708 LTT":341920294,"420 HTP":763911746,"730 TL10":667860360,"80 PL BD":538713546,"1180 QT":481397038,"29 HB":533598595,"255 NAN":523371500,"312 LVS":899973777,"113 THD AG":205705404,"363 LNQ TN":420514349,"76 PVH":354365943,"236 DBT":594173499,"10 TP":655779150,"168 NVC":1061172882,"237 NTT":1120150985,"109 TQH":720045151,"99 TSN":908614423,"50BT4 NPC LD":660238399,"186 DTH":710759070,"36 N1 BD":373064181,"116 TK":1082821472,"190 HB":448101095,"264 LLQ":438011277,"145 THT":1108306630,"90 NH":433883915,"202 DC":561876591,"65 CD":378790728,"7 DTP LA":244043039,"39 HBT":500609315,"4 LQD BN":158269848,"401/1 NDT":332968988,"148 TD":315116963,"58 NVC NA":211698610,"62 LH":293363053,"290 QT TH":234167267,"304 NT TH":273406488,"80 TP TH":261373040,"595 BT TH":236904093,"186 QT":150602773,"68 LN NA":150461228,"11 PKT":362215056,"55A NVL":433185221,"1371 PVT":317203864,"1146 KVC":322879545,"173 TN":519093586,"32 NAT":308329874,"362 NGT BN":927732900}}};
 const TIERS = [ // [cận dưới %, hệ số, nhãn]
   [0,0.5,'<80%'],[80,0.6,'80–85%'],[85,0.7,'85–90%'],[90,0.8,'90–95%'],[95,0.9,'95–100%'],
   [100,1.0,'100–105%'],[105,1.15,'105–110%'],[110,1.3,'110–115%'],[115,1.45,'115–120%'],[120,1.5,'≥120%']
 ];
 const STAGES = [
-  {ten:'1. Khởi động',tg:'07 – 13/12/2026',han:'06/12/2026',cap:50000,keo:'Chưa có. Hết chặng bốc thăm chia bảng',a:'2026-12-07',b:'2026-12-13'},
-  {ten:'2. Tăng tốc', tg:'14 – 20/12/2026',han:'13/12/2026',cap:80000,keo:'Có',a:'2026-12-14',b:'2026-12-20'},
-  {ten:'3. Về đích',  tg:'21 – 27/12/2026',han:'20/12/2026',cap:140000,keo:'Có',a:'2026-12-21',b:'2026-12-27'}
+  {ten:'1. Khởi động',tg:'07 – 13/12/2026',han:'06/12/2026',cap:50000,a:'2026-12-07',b:'2026-12-13'},
+  {ten:'2. Tăng tốc', tg:'14 – 20/12/2026',han:'13/12/2026',cap:80000,a:'2026-12-14',b:'2026-12-20'},
+  {ten:'3. Về đích',  tg:'21 – 27/12/2026',han:'20/12/2026',cap:140000,a:'2026-12-21',b:'2026-12-27'}
 ];
 const PERIOD_TXT = '07 – 27/12/2026';
 let MTHANG = null; // mục tiêu tháng theo vùng (nếu có)
@@ -653,12 +624,12 @@ const fmt = n => Math.round(n).toLocaleString('vi-VN');
 const fmtPct = n => (n*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const fmtHs = n => n.toLocaleString('vi-VN');
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let LAST = null, LASTKD = [], MTSALON = null; const OPENV = new Set();
+let LAST = null, MTSALON = null; const OPENV = new Set();
 
 $('hs').innerHTML = TIERS.map(t=>`<div>${t[2]}<b>${fmtHs(t[1])}</b></div>`).join('');
-$('tblStage').innerHTML = `<thead><tr><th>Chặng</th><th>Thời gian</th><th>Hạn góp</th><th>Mức góp tối đa / người</th><th class="t-left">Kèo thách đấu liên vùng</th></tr></thead><tbody>`+
-  STAGES.map(s=>`<tr><td>${s.ten}</td><td>${s.tg}</td><td>${s.han}</td><td>${fmt(s.cap)}đ</td><td class="t-left">${s.keo}</td></tr>`).join('')+
-  `</tbody><tfoot><tr><td>Cả kỳ</td><td></td><td></td><td>Tối đa ${fmt(CAP_ALL)}đ</td><td></td></tr></tfoot>`;
+$('tblStage').innerHTML = `<thead><tr><th>Chặng</th><th>Thời gian</th><th>Hạn góp</th><th>Mức góp tối đa / người</th></tr></thead><tbody>`+
+  STAGES.map(s=>`<tr><td>${s.ten}</td><td>${s.tg}</td><td>${s.han}</td><td>${fmt(s.cap)}đ</td></tr>`).join('')+
+  `</tbody><tfoot><tr><td>Cả kỳ</td><td></td><td></td><td>Tối đa ${fmt(CAP_ALL)}đ</td></tr></tfoot>`;
 
 function heso(pct){ // pct: 1 = 100%
   const p = pct*100; let h = TIERS[0];
@@ -737,9 +708,9 @@ function compute(ns, dt, mt, kdRows, opts){
     if (!v.people.length && ch.some(x=>x.has)) msgs.push(['w',`<b>${esc(v.name)}</b>: có doanh thu/mục tiêu nhưng không có nhân sự góp.`]);
     const thuong = Math.round(ch.reduce((s,x)=>s+x.thuong,0));
     res.push({name:v.name,sl:v.sl,mthang:(MTHANG&&MTHANG[v.name])||null,people:v.people,n:v.people.reduce((s,p)=>s+p.cnt,0),gop,gopC,salons:v.salons,ch,
-      hsAvg:(gop-ch.reduce((s,x,c)=>s+(x.pending?gopC[c]:0),0))>0?thuong/(gop-ch.reduce((s,x,c)=>s+(x.pending?gopC[c]:0),0)):0,rev:ch.reduce((s,x)=>s+x.rev,0),thuong,kd:0,dua:0,nhan:0,quy:gop+thuong});
+      hsAvg:(gop-ch.reduce((s,x,c)=>s+(x.pending?gopC[c]:0),0))>0?thuong/(gop-ch.reduce((s,x,c)=>s+(x.pending?gopC[c]:0),0)):0,rev:ch.reduce((s,x)=>s+x.rev,0),thuong,quy:gop+thuong});
   }
-  const KD = challenge(res, kdRows||[], msgs);
+  res.forEach(r=>{ r.quy = Math.round(r.gop+r.thuong); });
   if (!res.length){ showMsgs([['e','File không có dữ liệu hợp lệ.'],...msgs]); $('out').style.display='none'; return; }
   msgs.unshift(['i',`Đã đọc ${res.length} vùng · ${res.reduce((s,r)=>s+r.n,0)} nhân sự · ${res.reduce((s,r)=>s+r.salons,0)} salon.`]);
   if (THROUGH){
@@ -748,53 +719,10 @@ function compute(ns, dt, mt, kdRows, opts){
   }
   if (opts.note) msgs.splice(1,0,['w',opts.note]);
   showMsgs(msgs);
-  LAST = res; LASTKD = KD;
+  LAST = res;
   render(res);
 }
 
-/* Kèo thách đấu liên vùng: chặng 2 và 3 (chỉ số 1, 2) */
-const SHARE = [0.6, 0.4];
-function challenge(res, kdRows, msgs){
-  const byKey = new Map(res.map(r=>[norm(r.name),r]));
-  const groups = new Map();
-  kdRows.forEach(row=>{
-    const k = norm(row[0]), bang = String(row[1]).trim();
-    if (!k || !bang) return;
-    const r = byKey.get(k);
-    if (!r){ msgs.push(['w',`Keo_thach_dau: vùng <b>${esc(String(row[0]).trim())}</b> không có trong dữ liệu – bỏ qua.`]); return; }
-    const gk = norm(bang);
-    if (!groups.has(gk)) groups.set(gk,{bang,mem:[]});
-    groups.get(gk).mem.push({r,dua:[num(row[2]),num(row[3])].map(a=>isNaN(a)?0:a)});
-  });
-  const out = [];
-  for (const g of groups.values()){
-    if (g.mem.length<2){ msgs.push(['w',`Bảng <b>${esc(g.bang)}</b> chỉ có 1 vùng – không có kèo thách đấu.`]); continue; }
-    if (g.mem.length>3) msgs.push(['w',`Bảng <b>${esc(g.bang)}</b> có ${g.mem.length} vùng – mỗi vùng chỉ thách đấu tối đa 2 vùng khác (bảng tối đa 3 vùng).`]);
-    if (g.mem.length===2) msgs.push(['i',`Bảng <b>${esc(g.bang)}</b> chỉ có 2 vùng: đang chia Nhất 60% – Nhì 40%.`]);
-    for (const c of [1,2]){
-      const rows = [];
-      g.mem.forEach(m=>{
-        const x = m.r.ch[c];
-        if (!x.has){ msgs.push(['e',`Bảng <b>${esc(g.bang)}</b> – ${SHORT[c]}: <b>${esc(m.r.name)}</b> thiếu dữ liệu doanh thu/mục tiêu → không xếp hạng.`]); return; }
-        const max = x.thuong*0.5;
-        let dua = m.dua[c-1];
-        if (dua>max+1e-6){ msgs.push(['w',`<b>${esc(m.r.name)}</b> – ${SHORT[c]}: mức đưa vào quỹ thách đấu ${fmt(dua)}đ vượt 50% Công ty thưởng (${fmt(max)}đ) → tính ${fmt(max)}đ.`]); dua = max; }
-        rows.push({r:m.r,pct:x.pct,dua,nhan:0,hang:0});
-      });
-      if (rows.length<2) continue;
-      const quy = rows.reduce((s,x)=>s+x.dua,0);
-      rows.sort((a,b)=>b.pct-a.pct);
-      rows.forEach((x,i)=>{ x.hang=i+1; x.nhan=quy*(SHARE[i]||0); x.r.dua+=x.dua; x.r.nhan+=x.nhan; x.r.kd+=x.nhan-x.dua; });
-      rows.forEach(x=>out.push({chang:c,bang:g.bang,quy,...x}));
-    }
-  }
-  res.forEach(r=>{ r.quy = Math.round(r.gop+r.thuong+r.kd); });
-  out.sort((a,b)=>a.chang-b.chang||a.bang.localeCompare(b.bang,'vi',{numeric:true})||a.hang-b.hang);
-  return out;
-}
-
-/* ===== Giao diện theo từng chặng: lợn đất – tên lửa – thợ cắt tóc ===== */
-let STAGE_SEL = 0; // 0..NC-1 = chặng, -1 = cả kỳ
 function pigSVG(level, id){
   const y = 114 - level*104;
   const shapes = `<ellipse cx="78" cy="64" rx="54" ry="38"/><rect x="42" y="92" width="18" height="22" rx="6"/><rect x="96" y="92" width="18" height="22" rx="6"/><ellipse cx="132" cy="68" rx="16" ry="13"/><path d="M102 34 L110 10 L126 36 Z"/>`;
@@ -841,15 +769,14 @@ function partyGIF(amount){
 }
 function stageData(c){
   return LAST.map(r=>{
-    let gop,pct,hs,thuong,net=0,bang='',hang=null,pending=false,partial=false,tam='';
+    let gop,pct,hs,thuong,pending=false,partial=false,tam='';
     if (c>=0){
       const x = r.ch[c]; gop = r.gopC[c]; pct = x.has?x.pct:null; hs = x.has?x.hs:null; thuong = x.pending?null:x.thuong; pending = !!x.pending; partial = !!x.partial; if (partial) tam = `runrate = DT ${x.doneDays} ngày × ${x.totDays}/${x.doneDays}`;
-      const k = LASTKD.find(k=>k.chang===c && k.r===r); if (k){ net = k.nhan-k.dua; bang = k.bang; hang = k.hang; }
     } else {
       gop = r.gop; const tg = r.ch.reduce((s,x)=>s+(x.pending?0:(x.target ?? 0)),0);
-      pct = tg>0 ? r.rev/tg : null; hs = r.hsAvg; thuong = r.thuong; net = r.kd; partial = r.ch.some(x=>x.partial||x.pending); if (r.ch.some(x=>x.partial)) tam = 'có chặng tính runrate';
+      pct = tg>0 ? r.rev/tg : null; hs = r.hsAvg; thuong = r.thuong; partial = r.ch.some(x=>x.partial||x.pending); if (r.ch.some(x=>x.partial)) tam = 'có chặng tính runrate';
     }
-    return {r,gop,pct,hs,thuong,net,bang,hang,pending,partial,tam,total:pending?null:gop+thuong+net};
+    return {r,gop,pct,hs,thuong,pending,partial,tam,total:pending?null:gop+thuong};
   });
 }
 function stageTag(i){
@@ -867,17 +794,15 @@ function renderStageView(){
   data.forEach(d=>{ d.rank = 1 + data.filter(o=>o.gop>d.gop).length; d.level = d.gop>0 ? (N-d.rank+1)/N : 0; });
   box.innerHTML = data.map((d,i)=>{
     const id = `s${c<0?'k':c}v${i}`;
-    const chip = c!==0 && (d.net!==0) ? `<div class="chip ${d.net>0?'up':'down'}">Thách đấu ${d.net>0?'+':''}${fmt(d.net)}đ</div>` : '';
-    const sub = c>=0 && d.bang ? `<span class="bang">Bảng ${esc(d.bang)} · hạng ${d.hang}</span>` : '';
     return `<article class="col">
-      <h3>${esc(d.r.name)}${sub}</h3>
+      <h3>${esc(d.r.name)}</h3>
       <div class="blk"><div class="cap">Tiền nhân sự góp</div>${pigSVG(d.level,id+'p')}<div class="val">${fmt(d.gop)}đ</div></div>
       <div class="blk"><div class="cap">% tỉ lệ mục tiêu doanh thu</div>
         <div class="rocket-row">${rocketSVG(d.pct,id+'r')}
           <div class="side"><b class="pctv">${d.pending?'Chưa bắt đầu':d.pct==null?'—':fmtPct(d.pct)}</b>${d.partial&&!d.pending?`<small class="tam">${d.tam||'tạm tính'}${THROUGH?' · đến '+fmtDM(THROUGH):''}</small>`:''}
             <span class="hsv">${c>=0?'Hệ số':'Hệ số bình quân'}<br><b>${d.hs==null?'—':'×'+fmtHs(Math.round(d.hs*1000)/1000)}</b></span>
             <span class="moneyv">Công ty thưởng<br><b>${d.thuong==null?'—':fmt(d.thuong)+'đ'}</b></span></div></div></div>
-      <div class="blk">${partyGIF(d.total)}${chip}</div>
+      <div class="blk">${partyGIF(d.total)}</div>
     </article>`;
   }).join('');
 }
@@ -914,15 +839,13 @@ function toggleVung(i){
 });
 function render(res){
   const tot = k => res.reduce((s,r)=>s+r[k],0);
-  const net = c => LASTKD.filter(k=>k.chang===c).reduce((s,k)=>s+k.nhan-k.dua,0);
   const split = (lb,fn,total) => `<div class="kpi split"><div class="l">${lb}</div><div class="sp">`+
     SHORT.map((s,c)=>`<div><small>${s}</small><div class="v">${fmt(fn(c))}</div></div>`).join('')+
     `<div class="t"><small>Tổng</small><div class="v">${fmt(total)}</div></div></div></div>`;
   const gc = c => res.reduce((s,r)=>s+r.gopC[c],0);
   const tc = c => res.reduce((s,r)=>s+r.ch[c].thuong,0);
-  const qc = c => gc(c)+tc(c)+net(c);
+  const qc = c => gc(c)+tc(c);
   $('kpis').innerHTML = split('Nhân sự góp',gc,tot('gop')) + split('Công ty thưởng',tc,tot('thuong')) + split('Quỹ party',qc,tot('quy')) + [
-    ...(LASTKD.length?[['Quỹ thách đấu (tổng)',fmt(LASTKD.reduce((s,x)=>s+x.dua,0))]]:[]),
     ['Số vùng / nhân sự',res.length+' / '+tot('n')]
   ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div></div>`).join('');
 
@@ -930,14 +853,10 @@ function render(res){
   const cell = x => x.pending ? '<small>Chưa bắt đầu</small>' : x.has ? `${fmtPct(x.pct)} <span class="pill ${cls(x.hs)}">${fmtHs(x.hs)}</span>${x.partial?' <small>tạm tính</small>':''}` : '—';
   $('tbl').innerHTML = `<thead><tr><th>Vùng</th><th>① Tiền nhân sự góp</th>`+
     SHORT.map(s=>`<th>② ${s}<br><small>% tỉ lệ mục tiêu · hệ số</small></th>`).join('')+
-    `<th>② Hệ số bình quân</th><th>③ Công ty thưởng</th><th>Thách đấu<br><small>nhận − đưa vào</small></th><th>④ Quỹ party vùng</th></tr></thead><tbody>`+
-  res.map((r,i)=>vHead(r,i,`<td>${fmt(r.gop)}</td>${r.ch.map(x=>`<td>${cell(x)}</td>`).join('')}<td>${fmtHs(Math.round(r.hsAvg*1000)/1000)}</td><td>${fmt(r.thuong)}</td><td>${r.dua||r.nhan?(r.kd>0?'+':'')+fmt(r.kd):'—'}</td><td><b>${fmt(r.quy)}</b></td>`)
+    `<th>② Hệ số bình quân</th><th>③ Công ty thưởng</th><th>④ Quỹ party vùng</th></tr></thead><tbody>`+
+  res.map((r,i)=>vHead(r,i,`<td>${fmt(r.gop)}</td>${r.ch.map(x=>`<td>${cell(x)}</td>`).join('')}<td>${fmtHs(Math.round(r.hsAvg*1000)/1000)}</td><td>${fmt(r.thuong)}</td><td><b>${fmt(r.quy)}</b></td>`)
     + slCalc(r).map(s=>`<tr class="sl${OPENV.has(r.name)?' open':''}" data-v="${i}"><td>${esc(s.name)}</td><td>—</td>${s.ch.map(x=>`<td>${x.pending?'<small>Chưa bắt đầu</small>':x.pct==null?'—':fmtPct(x.pct)+(x.partial?' <small>tạm tính</small>':'')}</td>`).join('')}<td>—</td><td>—</td><td>—</td><td>—</td></tr>`).join('')).join('')+
-  `</tbody><tfoot><tr><td>Tổng</td><td>${fmt(tot('gop'))}</td><td></td><td></td><td></td><td></td><td>${fmt(tot('thuong'))}</td><td>${fmt(tot('kd'))}</td><td>${fmt(tot('quy'))}</td></tr></tfoot>`;
-
-  $('cardKd').style.display = LASTKD.length?'block':'none';
-  $('tblKd').innerHTML = `<thead><tr><th>Chặng</th><th class="t-left">Bảng</th><th class="t-left">Vùng</th><th>% tỉ lệ mục tiêu</th><th>Hạng</th><th>Đưa vào quỹ</th><th>Tổng quỹ bảng</th><th>Nhận từ quỹ</th><th>Chênh lệch</th></tr></thead><tbody>`+
-  LASTKD.map(x=>`<tr><td><span class="stage-tag stage-${x.chang}">${SHORT[x.chang]}</span></td><td class="t-left">${esc(x.bang)}</td><td class="t-left">${esc(x.r.name)}</td><td>${fmtPct(x.pct)}</td><td><span class="rank rank-${x.hang}">${x.hang}</span></td><td>${fmt(x.dua)}</td><td>${fmt(x.quy)}</td><td>${fmt(x.nhan)}</td><td>${(x.nhan-x.dua>0?'+':'')+fmt(x.nhan-x.dua)}</td></tr>`).join('')+`</tbody>`;
+  `</tbody><tfoot><tr><td>Tổng</td><td>${fmt(tot('gop'))}</td><td></td><td></td><td></td><td></td><td>${fmt(tot('thuong'))}</td><td>${fmt(tot('quy'))}</td></tr></tfoot>`;
 
   $('tblDt').innerHTML = `<thead><tr><th>Vùng</th><th>Mục tiêu tháng</th>`+CH.map(c=>`<th>Mục tiêu chặng<br><small>${c}</small></th><th>DT thực tế<br><small>${c}</small></th>`).join('')+`</tr></thead><tbody>`+
   res.map((r,i)=>vHead(r,i,`<td>${r.mthang?fmt(r.mthang):'—'}</td>${r.ch.map(x=>`<td>${x.target!=null?fmt(x.target):'—'}</td><td>${x.pending?'—':fmt(x.rev)}${x.partial?`<br><small>thực tế ${fmt(x.revReal)} (${x.doneDays}/${x.totDays} ngày)</small>`:''}</td>`).join('')}`)
@@ -964,22 +883,15 @@ $('btnExport').onclick = () => {
   const wb = XLSX.utils.book_new();
   const h = ['Vùng','Tiền nhân sự góp'];
   SHORT.forEach(s=>h.push(`Góp ${s}`,`Mục tiêu ${s}`,`DT ${s}`,`% ${s}`,`Hệ số ${s}`));
-  h.push('Hệ số bình quân','Công ty thưởng','Thách đấu (nhận − đưa vào)','Quỹ party vùng');
-  const a = [h, ...LAST.map(r=>[r.name,r.gop,...r.ch.flatMap(x=>[x.gop,x.target,x.rev,x.pct,x.has?x.hs:null]),r.hsAvg,r.thuong,r.kd,r.quy])];
+  h.push('Hệ số bình quân','Công ty thưởng','Quỹ party vùng');
+  const a = [h, ...LAST.map(r=>[r.name,r.gop,...r.ch.flatMap(x=>[x.gop,x.target,x.rev,x.pct,x.has?x.hs:null]),r.hsAvg,r.thuong,r.quy])];
   const ws = XLSX.utils.aoa_to_sheet(a); ws['!cols']=h.map(()=>({wch:18}));
   for (let i=1;i<a.length;i++) for (let c=0;c<h.length;c++){
     const cell = ws[XLSX.utils.encode_cell({r:i,c})]; if (!cell) continue;
     if (c>=2 && c<2+NC*5){ const k=(c-2)%5; if (k===3) cell.z='0.0%'; else if (k<3) cell.z='#,##0'; }
-    else if (c===1||c>=h.length-3) cell.z='#,##0';
+    else if (c===1||c>=h.length-2) cell.z='#,##0';
   }
   XLSX.utils.book_append_sheet(wb,ws,'Tong_hop_vung');
-  if (LASTKD.length){
-    const k = [['Chặng','Bảng','Vùng','% tỉ lệ mục tiêu','Hạng','Đưa vào quỹ','Tổng quỹ bảng','Nhận từ quỹ','Chênh lệch'],
-      ...LASTKD.map(x=>[SHORT[x.chang],x.bang,x.r.name,x.pct,x.hang,x.dua,x.quy,x.nhan,x.nhan-x.dua])];
-    const wk = XLSX.utils.aoa_to_sheet(k); wk['!cols']=k[0].map(()=>({wch:16}));
-    for (let i=1;i<k.length;i++){ wk['D'+(i+1)].z='0.0%'; ['F','G','H','I'].forEach(c=>wk[c+(i+1)].z='#,##0'); }
-    XLSX.utils.book_append_sheet(wb,wk,'Keo_thach_dau');
-  }
   const b = [['Vùng','Mã NV','Họ tên',...SHORT.map(s=>`Góp ${s}`),'Tổng góp','Công ty thưởng','Tổng']];
   LAST.forEach(r=>r.people.forEach(p=>{const g=p.g.reduce((x,y)=>x+y,0);const th=Math.round(p.g.reduce((s,a,c)=>s+a*r.ch[c].hs,0));b.push([r.name,p.ma,p.ten,...p.g,g,th,g+th]);}));
   const w2 = XLSX.utils.aoa_to_sheet(b); w2['!cols']=b[0].map(()=>({wch:20}));
